@@ -1,0 +1,320 @@
+[
+  {
+    "id": "augmented",
+    "name": "Build an augmented matrix",
+    "category": "systems",
+    "description": "Append b as the last column of the coefficient matrix.",
+    "keywords": [
+      "augmented matrix",
+      "augment"
+    ],
+    "synonyms": [
+      "augmentation",
+      "coefficient and right hand side"
+    ],
+    "code": "# Append b as a column and draw a divider.\naugmented_matrix = {{A}}.augment({{b}}.column(), subdivide=True)\nshow(augmented_matrix)",
+    "command": "{{A}}.augment({{b}}.column(), subdivide=True)",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [3, 6, 1])"
+      }
+    ],
+    "explanation": "Append b as the last column of the coefficient matrix.",
+    "interpretation": "The entries after the divider are the right-hand side of the system.",
+    "related": [
+      "consistency",
+      "rref"
+    ]
+  },
+  {
+    "id": "rref",
+    "name": "Find reduced row echelon form",
+    "category": "systems",
+    "description": "Use elementary row operations to reduce the matrix to its unique reduced row echelon form.",
+    "keywords": [
+      "rref",
+      "reduced row echelon"
+    ],
+    "synonyms": [
+      "row reduction",
+      "gaussian elimination",
+      "gauss jordan",
+      "reduced row echelon form"
+    ],
+    "code": "# Reduce over a field, such as QQ.\nshow({{A}}.rref())",
+    "command": "{{A}}.rref()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Use elementary row operations to reduce the matrix to its unique reduced row echelon form.",
+    "interpretation": "Leading ones mark pivot columns. Every other column corresponds to a free variable for the homogeneous system.",
+    "related": [
+      "rank",
+      "pivots",
+      "free-variables"
+    ]
+  },
+  {
+    "id": "rank",
+    "name": "Find the rank",
+    "category": "systems",
+    "description": "Count pivot columns or find the dimension of the image.",
+    "keywords": [
+      "rank",
+      "matrix rank"
+    ],
+    "synonyms": [
+      "pivot count",
+      "dimension of column space",
+      "rank of a matrix"
+    ],
+    "code": "# Count pivots by computing rank.\nprint(\"Rank:\", {{A}}.rank())",
+    "command": "{{A}}.rank()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Count pivot columns or find the dimension of the image.",
+    "interpretation": "The rank also gives the number of independent columns and the dimension of the row space.",
+    "related": [
+      "pivots",
+      "column-space",
+      "nullity"
+    ]
+  },
+  {
+    "id": "pivots",
+    "name": "Find the pivot columns",
+    "category": "systems",
+    "description": "Find the columns containing leading entries in the row echelon form.",
+    "keywords": [
+      "pivots",
+      "pivot columns"
+    ],
+    "synonyms": [
+      "pivot positions",
+      "leading ones",
+      "basic variables"
+    ],
+    "code": "# Convert Sage indices to textbook column numbers.\nprint(\"Pivot columns:\", [j + 1 for j in {{A}}.pivots()])",
+    "command": "{{A}}.pivots()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Find the columns containing leading entries in the row echelon form.",
+    "interpretation": "Sage returns zero-based indices. The worksheet example prints one-based column numbers.",
+    "related": [
+      "rank",
+      "free-variables"
+    ]
+  },
+  {
+    "id": "consistency",
+    "name": "Check whether Ax = b is consistent",
+    "category": "systems",
+    "description": "Compare the coefficient rank with the augmented rank. Row reduction exposes any contradictory row.",
+    "keywords": [
+      "consistency",
+      "consistent system"
+    ],
+    "synonyms": [
+      "inconsistent",
+      "contradictory row",
+      "has a solution",
+      "solution exists",
+      "no solutions",
+      "ax b"
+    ],
+    "code": "# A pivot in the appended column signals inconsistency.\naugmented_matrix = {{A}}.augment({{b}}.column(), subdivide=True)\nshow(augmented_matrix.rref())\nprint(\"Consistent:\", {{A}}.rank() == augmented_matrix.rank())",
+    "command": "{{A}}.rank() == {{A}}.augment({{b}}.column()).rank()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [3, 6, 1])"
+      }
+    ],
+    "explanation": "Compare the coefficient rank with the augmented rank. Row reduction exposes any contradictory row.",
+    "interpretation": "Ranks are equal exactly when the system is consistent. A row with zero coefficients and a nonzero right-hand side shows inconsistency.",
+    "related": [
+      "solution-types",
+      "span"
+    ]
+  },
+  {
+    "id": "solution-types",
+    "name": "Classify solutions of a system",
+    "category": "systems",
+    "description": "Compare the two ranks for consistency, then compare the coefficient rank with the number of variables.",
+    "keywords": [
+      "solution types",
+      "unique solution"
+    ],
+    "synonyms": [
+      "infinite solutions",
+      "infinitely many solutions",
+      "one solution",
+      "number of solutions",
+      "no solution"
+    ],
+    "code": "# Check consistency before counting free variables.\ncoefficient_rank = {{A}}.rank()\nif coefficient_rank != {{A}}.augment({{b}}.column()).rank():\n    print(\"No solutions.\")\nelif coefficient_rank == {{A}}.ncols():\n    print(\"Unique solution.\")\nelse:\n    print(\"Infinitely many solutions over QQ or R.\")",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [3, 6, 1])"
+      }
+    ],
+    "explanation": "Compare the two ranks for consistency, then compare the coefficient rank with the number of variables.",
+    "interpretation": "Over QQ or R, a consistent system with a free variable has infinitely many solutions. A consistent system with every variable pivoting has one solution.",
+    "related": [
+      "consistency",
+      "particular-solution",
+      "general-solution"
+    ]
+  },
+  {
+    "id": "particular-solution",
+    "name": "Find one solution to Ax = b",
+    "category": "systems",
+    "description": "Use Sage’s right solve to get one solution vector after checking consistency.",
+    "keywords": [
+      "solve system",
+      "particular solution"
+    ],
+    "synonyms": [
+      "solve ax b",
+      "linear equations",
+      "solve right"
+    ],
+    "code": "# Check that b is in the column space before solving.\nif {{A}}.rank() == {{A}}.augment({{b}}.column()).rank():\n    particular = {{A}}.solve_right({{b}})\n    show(particular)\n    show({{A}} * particular - {{b}})\nelse:\n    print(\"No solution.\")",
+    "command": "{{A}}.solve_right({{b}})",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [3, 6, 1])"
+      }
+    ],
+    "explanation": "Use Sage’s right solve to get one solution vector after checking consistency.",
+    "interpretation": "A zero residual confirms the solution. If the null space is nontrivial, other solutions exist.",
+    "related": [
+      "general-solution",
+      "consistency"
+    ]
+  },
+  {
+    "id": "general-solution",
+    "name": "Find the general solution",
+    "category": "systems",
+    "description": "Write the solution as one particular vector plus an arbitrary linear combination of the right-kernel basis.",
+    "keywords": [
+      "general solution",
+      "parametric solution"
+    ],
+    "synonyms": [
+      "complete solution",
+      "all solutions",
+      "solution set"
+    ],
+    "code": "# Combine one solution with the homogeneous solution space.\nif {{A}}.rank() == {{A}}.augment({{b}}.column()).rank():\n    print(\"Particular solution:\")\n    show({{A}}.solve_right({{b}}))\n    print(\"Homogeneous basis:\")\n    show({{A}}.right_kernel().basis())\nelse:\n    print(\"No solution.\")",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [3, 6, 1])"
+      }
+    ],
+    "explanation": "Write the solution as one particular vector plus an arbitrary linear combination of the right-kernel basis.",
+    "interpretation": "For the displayed particular vector p and basis w₁, …, wₖ, the solution is p + t₁w₁ + ⋯ + tₖwₖ. The parameters are arbitrary scalars.",
+    "related": [
+      "particular-solution",
+      "null-space",
+      "free-variables"
+    ]
+  },
+  {
+    "id": "free-variables",
+    "name": "Find the free variables",
+    "category": "systems",
+    "description": "Find columns of the coefficient matrix without pivots.",
+    "keywords": [
+      "free variables",
+      "free variable"
+    ],
+    "synonyms": [
+      "nonpivot columns",
+      "non pivot columns",
+      "free parameters"
+    ],
+    "code": "# Use the coefficient matrix, leaving out any augmented column.\npivot_columns = set({{A}}.pivots())\nprint(\"Free variables:\", [j + 1 for j in range({{A}}.ncols()) if j not in pivot_columns])",
+    "command": "[j + 1 for j in range({{A}}.ncols()) if j not in {{A}}.pivots()]",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Find columns of the coefficient matrix without pivots.",
+    "interpretation": "The returned numbers are one-based variable indices. In a consistent system those variables can be assigned freely.",
+    "related": [
+      "pivots",
+      "nullity"
+    ]
+  }
+]

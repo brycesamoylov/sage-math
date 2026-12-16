@@ -1,0 +1,353 @@
+[
+  {
+    "id": "transition-matrix",
+    "name": "Check a transition matrix",
+    "category": "applications",
+    "description": "Check squareness, nonnegative entries, and unit column sums for the column-vector convention.",
+    "keywords": [
+      "transition matrix",
+      "stochastic matrix"
+    ],
+    "synonyms": [
+      "transition probabilities",
+      "column stochastic"
+    ],
+    "code": "# Test the column-stochastic convention.\nprint(\"Column-stochastic:\", {{P}}.is_square() and all(p >= 0 for p in {{P}}.list()) and all(sum(col) == 1 for col in {{P}}.columns()))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "P",
+        "type": "matrix",
+        "description": "Enter a column-stochastic matrix. Each column sums to 1.",
+        "example": "matrix(QQ, [[3/4, 1/2], [1/4, 1/2]])"
+      }
+    ],
+    "explanation": "Check squareness, nonnegative entries, and unit column sums for the column-vector convention.",
+    "interpretation": "If the check passes, multiplying a probability column by P returns another probability column.",
+    "related": [
+      "markov",
+      "steady-state"
+    ]
+  },
+  {
+    "id": "markov",
+    "name": "Advance a Markov chain",
+    "category": "applications",
+    "description": "Apply a column-stochastic transition matrix n times to the initial distribution.",
+    "keywords": [
+      "markov chain",
+      "markov"
+    ],
+    "synonyms": [
+      "state distribution",
+      "markov steps"
+    ],
+    "code": "# Apply n transitions to the initial column vector.\ndistribution = {{P}}^{{n}} * {{v}}\nshow(distribution)\nprint(\"Total probability:\", sum(distribution))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "P",
+        "type": "matrix",
+        "description": "Enter a column-stochastic matrix. Each column sums to 1.",
+        "example": "matrix(QQ, [[3/4, 1/2], [1/4, 1/2]])"
+      },
+      {
+        "name": "v",
+        "type": "vector",
+        "description": "Enter a probability column vector.",
+        "example": "vector(QQ, [1, 0])"
+      },
+      {
+        "name": "n",
+        "type": "scalar",
+        "description": "Enter the nonnegative number of time steps.",
+        "example": "5"
+      }
+    ],
+    "explanation": "Apply a column-stochastic transition matrix n times to the initial distribution.",
+    "interpretation": "The coordinates give the state probabilities after n steps and should sum to 1.",
+    "related": [
+      "transition-matrix",
+      "steady-state"
+    ]
+  },
+  {
+    "id": "steady-state",
+    "name": "Find a Markov steady-state vector",
+    "category": "applications",
+    "description": "Solve (P − I)v = 0 with the equation sum(v) = 1. Inspect the null space of the normalized system for uniqueness.",
+    "keywords": [
+      "steady state",
+      "stationary distribution"
+    ],
+    "synonyms": [
+      "steady state vector",
+      "equilibrium distribution"
+    ],
+    "code": "# Append the normalization equation to the homogeneous system.\nsize = {{P}}.nrows()\nconstraints = ({{P}} - identity_matrix(QQ, size)).stack(matrix(QQ, [[1] * size]))\nrhs = vector(QQ, [0] * size + [1])\nshow(constraints.solve_right(rhs))\nprint(\"Unique normalized solution:\", constraints.rank() == size)\nshow(constraints.right_kernel().basis())",
+    "command": "",
+    "inputs": [
+      {
+        "name": "P",
+        "type": "matrix",
+        "description": "Enter a column-stochastic matrix. Each column sums to 1.",
+        "example": "matrix(QQ, [[3/4, 1/2], [1/4, 1/2]])"
+      }
+    ],
+    "explanation": "Solve (P − I)v = 0 with the equation sum(v) = 1. Inspect the null space of the normalized system for uniqueness.",
+    "interpretation": "A unique normalized solution is the stationary distribution of the example. For a higher-dimensional solution set, choose nonnegative vectors satisfying the equations.",
+    "related": [
+      "markov",
+      "general-solution"
+    ]
+  },
+  {
+    "id": "pagerank",
+    "name": "Compute PageRank for a small graph",
+    "category": "applications",
+    "description": "Mix link-following with uniform teleportation and solve the resulting stationary equations.",
+    "keywords": [
+      "pagerank",
+      "page rank"
+    ],
+    "synonyms": [
+      "google matrix",
+      "link ranking"
+    ],
+    "code": "# Solve r = d*P*r + (1-d)*uniform.\nsize = {{P}}.nrows()\nuniform = vector(QQ, [1/size] * size)\nranks = (identity_matrix(QQ, size) - {{d}} * {{P}}).solve_right((1 - {{d}}) * uniform)\nshow(ranks)\nprint(\"Total probability:\", sum(ranks))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "P",
+        "type": "matrix",
+        "description": "Enter a column-stochastic link matrix. Replace dangling columns with uniform probabilities.",
+        "example": "matrix(QQ, [[0, 1, 1/2], [1/2, 0, 1/2], [1/2, 0, 0]])"
+      },
+      {
+        "name": "d",
+        "type": "scalar",
+        "description": "Enter a damping factor strictly between 0 and 1.",
+        "example": "17/20"
+      }
+    ],
+    "explanation": "Mix link-following with uniform teleportation and solve the resulting stationary equations.",
+    "interpretation": "Larger coordinates indicate higher page rank. The probabilities sum to 1 for the stated conditions.",
+    "related": [
+      "steady-state",
+      "transition-matrix"
+    ]
+  },
+  {
+    "id": "svd",
+    "name": "Compute a singular value decomposition",
+    "category": "applications",
+    "description": "Factor a real matrix as UΣVᵀ using a numerical SVD.",
+    "keywords": [
+      "singular value decomposition",
+      "svd"
+    ],
+    "synonyms": [
+      "singular values",
+      "u sigma vt"
+    ],
+    "code": "# RDF enables Sage’s numerical SVD for real matrices.\nreal_matrix = {{A}}.change_ring(RDF)\nleft, singular, right = real_matrix.SVD()\nshow(left)\nshow(singular)\nshow(right.transpose())\nprint(\"Reconstruction error:\", (real_matrix - left * singular * right.transpose()).norm())",
+    "command": "{{A}}.change_ring(RDF).SVD()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a real matrix. Sage computes a numerical SVD over RDF.",
+        "example": "matrix(QQ, [[5, 2, 1], [1, 4, 0]])"
+      }
+    ],
+    "explanation": "Factor a real matrix as UΣVᵀ using a numerical SVD.",
+    "interpretation": "The diagonal entries of Σ are singular values. The reconstruction error should be close to zero up to rounding.",
+    "related": [
+      "image-compression",
+      "least-squares"
+    ]
+  },
+  {
+    "id": "image-compression",
+    "name": "Compress a grayscale image matrix",
+    "category": "applications",
+    "description": "Reconstruct a grayscale matrix using only the largest r singular values.",
+    "keywords": [
+      "image compression",
+      "image svd"
+    ],
+    "synonyms": [
+      "low rank approximation",
+      "compress image"
+    ],
+    "code": "# Build a rank-r approximation from the leading singular components.\ngrayscale = {{A}}.change_ring(RDF)\nleft, singular, right = grayscale.SVD()\nkeep = {{r}}\nassert 1 <= keep <= min(grayscale.dimensions()), \"Choose a valid target rank.\"\napproximation = left[:, :keep] * singular[:keep, :keep] * right[:, :keep].transpose()\nshow(graphics_array([matrix_plot(grayscale, cmap='gray', vmin=0, vmax=255),\n                     matrix_plot(approximation, cmap='gray', vmin=0, vmax=255)]))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter grayscale pixel intensities from 0 to 255 by rows.",
+        "example": "matrix(QQ, [[240, 240, 40, 40], [240, 200, 60, 40], [50, 60, 220, 230], [40, 40, 230, 240]])"
+      },
+      {
+        "name": "r",
+        "type": "scalar",
+        "description": "Enter the number of singular values to keep.",
+        "example": "2"
+      }
+    ],
+    "explanation": "Reconstruct a grayscale matrix using only the largest r singular values.",
+    "interpretation": "The two plots use the same grayscale range. Lower ranks store fewer factors and may lose visible detail.",
+    "related": [
+      "svd"
+    ]
+  },
+  {
+    "id": "least-squares",
+    "name": "Solve a least-squares problem",
+    "category": "applications",
+    "description": "Solve AᵀAx = Aᵀb for a real matrix with independent columns.",
+    "keywords": [
+      "least squares",
+      "normal equations"
+    ],
+    "synonyms": [
+      "best fit",
+      "overdetermined system",
+      "linear regression"
+    ],
+    "code": "# Independent columns give a unique least-squares minimizer.\ntransposed = {{A}}.transpose()\nif {{A}}.rank() == {{A}}.ncols():\n    coefficients = (transposed * {{A}}).solve_right(transposed * {{b}})\n    show(coefficients)\n    show({{A}} * coefficients)\n    show(transposed * ({{b}} - {{A}} * coefficients))\nelse:\n    print(\"Use an independent column basis or a numerical SVD for this matrix.\")",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a real design matrix with independent columns.",
+        "example": "matrix(QQ, [[1, 0], [1, 1], [1, 2]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [1, 2, 2])"
+      }
+    ],
+    "explanation": "Solve AᵀAx = Aᵀb for a real matrix with independent columns.",
+    "interpretation": "The fitted vector is Ax. The residual b − Ax is orthogonal to every column, which the final output verifies.",
+    "related": [
+      "projection",
+      "svd",
+      "orthogonality"
+    ]
+  },
+  {
+    "id": "projection",
+    "name": "Project a vector onto another vector",
+    "category": "applications",
+    "description": "Compute ((v · u)/(u · u))u for real vectors.",
+    "keywords": [
+      "projection",
+      "orthogonal projection"
+    ],
+    "synonyms": [
+      "vector projection",
+      "project onto vector",
+      "proj"
+    ],
+    "code": "# Divide by the squared norm of the nonzero direction.\nif {{u}}.is_zero():\n    print(\"Choose a nonzero direction.\")\nelse:\n    projected = ({{v}}.dot_product({{u}}) / {{u}}.dot_product({{u}})) * {{u}}\n    show(projected)\n    print(\"Residual dot direction:\", ({{v}} - projected).dot_product({{u}}))",
+    "command": "({{v}}.dot_product({{u}}) / {{u}}.dot_product({{u}})) * {{u}}",
+    "inputs": [
+      {
+        "name": "v",
+        "type": "vector",
+        "description": "Enter the vector to project.",
+        "example": "vector(QQ, [2, 3])"
+      },
+      {
+        "name": "u",
+        "type": "vector",
+        "description": "Enter a nonzero direction vector of the same length.",
+        "example": "vector(QQ, [1, 1])"
+      }
+    ],
+    "explanation": "Compute ((v · u)/(u · u))u for real vectors.",
+    "interpretation": "The result is parallel to u and the residual is orthogonal to u. The second output should be zero.",
+    "related": [
+      "subspace-projection",
+      "orthogonality"
+    ]
+  },
+  {
+    "id": "subspace-projection",
+    "name": "Project onto a column space",
+    "category": "applications",
+    "description": "Choose an independent column basis and solve the normal equations for the projection coordinates.",
+    "keywords": [
+      "subspace projection",
+      "project onto column space"
+    ],
+    "synonyms": [
+      "projection onto a subspace",
+      "orthogonal projector"
+    ],
+    "code": "# Use an independent basis to make C^T*C invertible.\nbasis_columns = {{A}}.column_space().basis()\nif basis_columns:\n    basis_matrix = matrix(basis_columns).transpose()\n    transposed = basis_matrix.transpose()\n    projection = basis_matrix * (transposed * basis_matrix).solve_right(transposed * {{b}})\nelse:\n    projection = zero_vector({{b}}.base_ring(), len({{b}}))\nshow(projection)\nshow({{A}}.transpose() * ({{b}} - projection))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [3, 6, 1])"
+      }
+    ],
+    "explanation": "Choose an independent column basis and solve the normal equations for the projection coordinates.",
+    "interpretation": "The projected vector lies in the column space. The residual lies in the orthogonal complement.",
+    "related": [
+      "projection",
+      "least-squares"
+    ]
+  },
+  {
+    "id": "orthogonality",
+    "name": "Test orthogonality of vectors",
+    "category": "applications",
+    "description": "Compute the real dot product. An orthonormal pair also has unit norms.",
+    "keywords": [
+      "orthogonality",
+      "orthogonal"
+    ],
+    "synonyms": [
+      "dot product",
+      "perpendicular",
+      "orthonormal"
+    ],
+    "code": "# Check dot product and squared norms exactly over QQ.\nproduct = {{v}}.dot_product({{u}})\nprint(\"Dot product:\", product)\nprint(\"Orthogonal:\", product == 0)\nprint(\"Orthonormal:\", product == 0 and {{v}}.dot_product({{v}}) == {{u}}.dot_product({{u}}) == 1)",
+    "command": "{{v}}.dot_product({{u}}) == 0",
+    "inputs": [
+      {
+        "name": "v",
+        "type": "vector",
+        "description": "Enter the first real vector.",
+        "example": "vector(QQ, [1, 1])"
+      },
+      {
+        "name": "u",
+        "type": "vector",
+        "description": "Enter the second real vector of the same length.",
+        "example": "vector(QQ, [1, -1])"
+      }
+    ],
+    "explanation": "Compute the real dot product. An orthonormal pair also has unit norms.",
+    "interpretation": "A zero dot product establishes orthogonality. The zero vector can be orthogonal but is never part of an orthonormal basis.",
+    "related": [
+      "projection",
+      "subspace-projection"
+    ]
+  }
+]

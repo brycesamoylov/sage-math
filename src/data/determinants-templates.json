@@ -1,0 +1,139 @@
+[
+  {
+    "id": "determinant",
+    "name": "Calculate the determinant",
+    "category": "determinants",
+    "description": "Compute the determinant of a square matrix.",
+    "keywords": [
+      "determinant",
+      "det"
+    ],
+    "synonyms": [
+      "determinant calculation",
+      "signed volume"
+    ],
+    "code": "# The determinant is defined for square matrices.\nprint(\"Determinant:\", {{A}}.det())",
+    "command": "{{A}}.det()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      }
+    ],
+    "explanation": "Compute the determinant of a square matrix.",
+    "interpretation": "Zero means the columns are dependent. Over the reals the absolute value measures volume scaling and the sign tracks orientation.",
+    "related": [
+      "invertible",
+      "singular-parameter"
+    ]
+  },
+  {
+    "id": "invertible",
+    "name": "Check whether a matrix is invertible",
+    "category": "determinants",
+    "description": "For a square matrix over a field, test for a nonzero determinant or full rank.",
+    "keywords": [
+      "invertible",
+      "invertibility"
+    ],
+    "synonyms": [
+      "nonsingular",
+      "non singular",
+      "is invertible",
+      "trivial nullspace"
+    ],
+    "code": "# The equivalent square-matrix tests give the same result.\nif {{A}}.is_square():\n    print(\"Invertible by determinant:\", {{A}}.det() != 0)\n    print(\"Invertible by rank:\", {{A}}.rank() == {{A}}.ncols())\nelse:\n    print(\"A two-sided inverse requires a square matrix.\")",
+    "command": "{{A}}.is_square() and {{A}}.is_invertible()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      }
+    ],
+    "explanation": "For a square matrix over a field, test for a nonzero determinant or full rank.",
+    "interpretation": "Both tests agree. A nonsquare matrix has no two-sided inverse.",
+    "related": [
+      "inverse",
+      "determinant",
+      "null-space"
+    ]
+  },
+  {
+    "id": "parameter-matrix",
+    "name": "Compute a parameter-dependent determinant",
+    "category": "determinants",
+    "description": "Define a symbolic parameter and calculate the determinant as an expression.",
+    "keywords": [
+      "parameter dependent matrix",
+      "symbolic determinant"
+    ],
+    "synonyms": [
+      "matrix with parameter",
+      "parameter determinant"
+    ],
+    "code": "# Expand the determinant, then substitute one parameter value.\nshow({{A}}.det().expand())\nshow({{A}}.subs({ {{k}}: 2 }))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "k",
+        "type": "symbolic",
+        "description": "Enter or reuse the symbolic parameter.",
+        "example": "var('k')"
+      },
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix with parameter k. Define k before constructing the matrix.",
+        "example": "matrix(SR, [[{{k}}, 2], [3, {{k}} - 1]])"
+      }
+    ],
+    "explanation": "Define a symbolic parameter and calculate the determinant as an expression.",
+    "interpretation": "The expression gives the determinant as a function of k. The example also specializes the matrix at k = 2.",
+    "related": [
+      "singular-parameter",
+      "determinant"
+    ]
+  },
+  {
+    "id": "singular-parameter",
+    "name": "Find parameter values making a matrix singular",
+    "category": "determinants",
+    "description": "Set the symbolic determinant equal to zero and solve for the parameter.",
+    "keywords": [
+      "singular parameter",
+      "find k"
+    ],
+    "synonyms": [
+      "values of k",
+      "make matrix singular",
+      "parameter singular",
+      "singular matrix"
+    ],
+    "code": "# Solve det(A(k)) = 0. Keep roots in the field of the problem.\ndeterminant_expression = SR({{A}}.det()).expand()\nshow(determinant_expression)\nif determinant_expression == 0:\n    print(\"Singular for every parameter value.\")\nelif {{k}} not in determinant_expression.variables():\n    print(\"No parameter values make this matrix singular.\")\nelse:\n    show(solve(determinant_expression == 0, {{k}}))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "k",
+        "type": "symbolic",
+        "description": "Enter or reuse the symbolic parameter.",
+        "example": "var('k')"
+      },
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix with parameter k. Define k before constructing the matrix.",
+        "example": "matrix(SR, [[{{k}}, 2], [3, {{k}} - 1]])"
+      }
+    ],
+    "explanation": "Set the symbolic determinant equal to zero and solve for the parameter.",
+    "interpretation": "The roots are the singular values of the parameter in the field you are studying. A determinant identically zero makes every value singular.",
+    "related": [
+      "parameter-matrix",
+      "invertible"
+    ]
+  }
+]

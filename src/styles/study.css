@@ -1,0 +1,43 @@
+dialog { box-sizing: border-box; width: min(650px, calc(100% - 20px)); max-height: calc(100% - 20px); padding: 15px 17px 17px; background: white; color: #111; border: 1px solid #888; }
+dialog::backdrop { background: #0003; }
+.panel-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px; }
+.panel-header h2 { margin: 0; font-size: 23px; }
+#panel-close { min-width: 29px; font: 19px Arial, sans-serif; }
+#panel-body { font-size: 16px; }
+#panel-body p { margin: 7px 0; }
+#panel-body button, #panel-close { color: #222; background: #f2f2f2; border: 1px solid #bcbcbc; border-radius: 3px; padding: 4px 8px; }
+#panel-body button:hover, #panel-close:hover { background: #e7e7e7; }
+#panel-body button:disabled { color: #777; }
+.field { display: grid; gap: 3px; margin: 7px 0; }
+.field > span, .section-label { font-weight: bold; }
+.field input, .field textarea, .field select { box-sizing: border-box; width: 100%; font: 14px Arial, sans-serif; padding: 5px; border: 1px solid #aaa; background: #fff; }
+.field textarea { min-height: 65px; resize: vertical; font: 13px/1.4 monospace; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+.check { display: flex; align-items: baseline; gap: 6px; margin: 6px 0; }
+.check > input { margin-left: 0; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 9px 0; }
+.result-list { max-height: 192px; overflow: auto; list-style: none; margin: 8px 0; padding: 0; border: 1px solid #ccc; }
+.result-list > li + li { border-top: 1px solid #e3e3e3; }
+#panel-body .result-list button { border: 0; border-radius: 0; background: white; text-align: left; width: 100%; display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: baseline; justify-content: space-between; }
+#panel-body .result-list button[aria-current='true'], #panel-body .result-list button:hover { background: #eef1f4; }
+.result-category { color: #555; font-size: 12px; }
+.entry-details { border-top: 1px solid #ddd; margin-top: 9px; padding-top: 5px; }
+.entry-details h3 { margin: 1px 0 7px; font-size: 18px; }
+.entry-details ul, .history { margin: 6px 0; padding-left: 20px; }
+.history li { margin: 5px 0; }
+.code-preview { box-sizing: border-box; width: 100%; max-height: 240px; overflow: auto; padding: 8px; background: #fafafa; border: 1px solid #ccc; font: 13px/1.4 monospace; tab-size: 4; }
+.panel-note, .small { color: #555; font-size: 14px; }
+.form-message { min-height: 1.2em; }
+.form-message[data-error] { color: #8c2020; }
+#panel-body details { margin: 7px 0; }
+#panel-body summary { cursor: pointer; }
+.CodeMirror-hints.math-suggestions, .fallback-suggestions { z-index: 10000; box-sizing: border-box; width: min(365px, calc(100vw - 10px)); max-height: min(310px, 58vh); overflow: auto; list-style: none; margin: 0; padding: 2px; background: white; color: #222; border: 1px solid #999; box-shadow: 0 2px 5px #0002; }
+.fallback-suggestions { position: fixed; }
+.math-suggestions::before { content: 'SageMath practice suggestions'; display: block; padding: 3px 6px; background: #f7f7f7; border-bottom: 1px solid #ddd; font: 11px Arial, sans-serif; color: #555; }
+.math-suggestions li { padding: 4px 6px; cursor: pointer; font: 12px/1.32 Arial, sans-serif; white-space: normal; }
+.math-suggestions li:hover, .math-suggestions li[aria-selected='true'] { background: #eef1f4; color: #222; }
+.suggestion-inputs, .suggestion-description { display: block; }
+.suggestion-inputs { color: #565656; font-size: 11px; }
+.math-suggestions code { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #444; font-size: 11px; }
+.autocomplete-note { padding: 4px 8px; border-left: 2px solid #a3a3a3; color: #444; background: #fcfcfc; font: 13px/1.35 Arial, sans-serif; overflow-wrap: anywhere; }
+@media (max-width: 460px) { .field-grid { grid-template-columns: 1fr; gap: 0; } }

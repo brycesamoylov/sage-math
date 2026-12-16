@@ -1,0 +1,113 @@
+[
+  {
+    "id": "pivot-rank", "name": "Pivot count equals rank",
+    "definition": "Rank is the dimension of the column space. Each pivot column adds one independent direction.",
+    "commands": "A.pivots(), A.rank()", "conditions": "Use a matrix over a field and count pivots in the coefficient matrix for a system.",
+    "interpretation": "Sage’s pivot indices start at 0. The number of pivot indices is the rank.",
+    "mistakes": "Counting nonzero rows before elimination can overstate rank.",
+    "related": ["rank", "pivots", "column-space"],
+    "example": "For rows [1, 2, 0] and [2, 4, 1], pivots are columns 1 and 3, so rank is 2."
+  },
+  {
+    "id": "rank-nullity", "name": "Rank plus nullity equals the number of columns",
+    "definition": "A linear map splits its domain dimension into its image dimension and its kernel dimension.",
+    "commands": "A.rank() + A.right_kernel().dimension() == A.ncols()", "conditions": "Use a finite-dimensional linear map over a field.",
+    "interpretation": "For m × n, nullity is n − rank.", "mistakes": "Subtracting from rows uses the codomain dimension in place of the domain dimension.",
+    "related": ["rank", "nullity", "null-space"], "example": "A 3 × 5 matrix with rank 2 has nullity 3."
+  },
+  {
+    "id": "pivot-independence", "name": "Independent columns have a pivot in every column",
+    "definition": "Columns are independent when the only combination giving zero has all coefficients zero.",
+    "commands": "A.rank() == A.ncols()", "conditions": "Represent each vector as one column, with all vectors in the same ambient space.",
+    "interpretation": "True means there are no free variables in Ax = 0.", "mistakes": "A pivot in every row establishes spanning and can coexist with dependent columns.",
+    "related": ["linear-independence", "linear-dependence", "one-to-one"], "example": "The columns (1, 0) and (2, 0) are dependent because the second is twice the first."
+  },
+  {
+    "id": "pivot-spanning", "name": "Columns span the codomain when every row has a pivot",
+    "definition": "The column span is the set of all possible outputs from the matrix.",
+    "commands": "A.rank() == A.nrows()", "conditions": "The standard map of an m × n matrix has codomain Fᵐ.",
+    "interpretation": "True means Ax = b is consistent for every b in the codomain.", "mistakes": "A pivot in every column tests injectivity. Spanning a proper image is automatic.",
+    "related": ["spans-codomain", "onto", "span"], "example": "The matrix with rows [1, 0, 2] and [0, 1, 3] spans R² even though the columns are dependent."
+  },
+  {
+    "id": "contradiction", "name": "A contradictory row makes a system inconsistent",
+    "definition": "A row [0 ⋯ 0 | c] with c ≠ 0 asserts the impossible equation 0 = c.",
+    "commands": "A.augment(b.column(), subdivide=True).rref()", "conditions": "The last column must be the right-hand side of a single system Ax = b.",
+    "interpretation": "A pivot in the appended column indicates inconsistency.", "mistakes": "A row of zeros including the last entry represents a redundant equation.",
+    "related": ["consistency", "augmented", "solution-types"], "example": "The equations x+y=1 and 2x+2y=3 reduce to a contradiction because doubling the first right-hand side gives 2."
+  },
+  {
+    "id": "infinite-solutions", "name": "A consistent real system with free variables has infinitely many solutions",
+    "definition": "All solutions are a particular solution translated by the null space.",
+    "commands": "A.solve_right(b), A.right_kernel().basis()", "conditions": "Check consistency first. Infinitely many solutions requires an infinite field such as R or QQ.",
+    "interpretation": "Each free variable introduces an independent parameter.", "mistakes": "Free variables alone do not establish consistency. Finite fields have finitely many solutions.",
+    "related": ["general-solution", "free-variables", "solution-types"], "example": "x+y=1 has the solutions (1−t, t) for every real t."
+  },
+  {
+    "id": "unique-solution", "name": "A consistent system without free variables has a unique solution",
+    "definition": "If the right kernel is trivial, the difference of any two solutions must be zero.",
+    "commands": "A.rank() == A.ncols(), A.solve_right(b)", "conditions": "First verify that b is in the column space.",
+    "interpretation": "Every variable is forced to a single value by the reduced system.", "mistakes": "An overdetermined system can have a unique solution if the equations agree.",
+    "related": ["consistency", "particular-solution", "solution-types"], "example": "x=2 and 2x=4 are two equations in one unknown and have the unique solution x=2."
+  },
+  {
+    "id": "invertibility-det", "name": "A square matrix is invertible when its determinant is nonzero",
+    "definition": "An invertible matrix has a two-sided inverse. The determinant of a product is the product of determinants.",
+    "commands": "A.det(), A.is_invertible(), A.inverse()", "conditions": "The matrix is square over a field.",
+    "interpretation": "A nonzero determinant guarantees an inverse; a zero determinant means the matrix is singular.",
+    "mistakes": "Over rings such as ZZ the determinant must be a unit for an inverse over that ring.",
+    "related": ["determinant", "invertible", "inverse"], "example": "The determinant of [[1,2],[3,4]] is −2, so the matrix is invertible over QQ."
+  },
+  {
+    "id": "invertibility-kernel", "name": "A square matrix with a trivial null space is invertible",
+    "definition": "For the same finite domain and codomain dimension, injectivity and surjectivity are equivalent.",
+    "commands": "A.is_square() and A.right_kernel().dimension() == 0", "conditions": "The matrix is square and entries lie in a field.",
+    "interpretation": "A zero-dimensional kernel means full rank, so the square matrix has an inverse.",
+    "mistakes": "A tall matrix with trivial kernel can be injective without having a two-sided inverse.",
+    "related": ["invertible", "null-space", "one-to-one"], "example": "diag(2, 3) has only the zero vector in its kernel and inverse diag(1/2, 1/3)."
+  },
+  {
+    "id": "eigenvector-equation", "name": "Eigenvectors satisfy Av = λv with v nonzero",
+    "definition": "An eigenvector is a nonzero vector that the transformation scales by one scalar.",
+    "commands": "A.eigenvectors_right(), A*v == lam*v", "conditions": "A is square and v has the correct size and is nonzero.",
+    "interpretation": "The first component of each Sage tuple gives the eigenvalue. The second component is an eigenvector basis.",
+    "mistakes": "The zero vector satisfies the equation for all λ and cannot qualify as an eigenvector.",
+    "related": ["eigenvectors", "eigenvalues"], "example": "For rows [2, 1] and [1, 2], multiplying (1, 1) produces (3, 3), so λ=3."
+  },
+  {
+    "id": "eigenspace-kernel", "name": "An eigenspace is the null space of A − λI",
+    "definition": "The eigenspace at λ consists of all solutions of (A − λI)v = 0, including zero.",
+    "commands": "(A - lam*identity_matrix(A.base_ring(), A.nrows())).right_kernel().basis()", "conditions": "Use a square matrix and an eigenvalue that belongs to the working field.",
+    "interpretation": "The number of basis vectors is the geometric multiplicity.", "mistakes": "Subtract λ only from diagonal entries. Use the right kernel for column vectors.",
+    "related": ["eigenspaces", "null-space", "geometric-multiplicity"], "example": "For diag(2, 2, 5), the λ=2 eigenspace is the plane spanned by e₁ and e₂."
+  },
+  {
+    "id": "eigenbasis", "name": "Diagonalizability requires a complete eigenbasis over the chosen field",
+    "definition": "A is diagonalizable if it is similar to a diagonal matrix over the working field.",
+    "commands": "A.charpoly().roots(), A.eigenvectors_right()", "conditions": "A square n × n matrix must have n independent eigenvectors in the field.",
+    "interpretation": "Put eigenvectors in P in the same order as their eigenvalues on the diagonal of D and check AP = PD.",
+    "mistakes": "A polynomial that splits can still have too few eigenvectors. Complex eigenvectors do not establish diagonalizability over R.",
+    "related": ["diagonalization", "verify-diagonalization", "diagonal-power"], "example": "A 90° real rotation has eigenvalues ±i, so it diagonalizes over C but not over R."
+  },
+  {
+    "id": "multiplicities", "name": "Geometric multiplicity cannot exceed algebraic multiplicity",
+    "definition": "Geometric multiplicity counts independent eigenvectors for λ. Algebraic multiplicity counts the corresponding repeated characteristic root.",
+    "commands": "A.eigenvectors_right(), A.charpoly().factor()", "conditions": "Compare the two multiplicities at the same eigenvalue in a field containing it.",
+    "interpretation": "A strict inequality identifies a missing eigenvector direction for diagonalization.", "mistakes": "A repeated eigenvalue can have enough independent eigenvectors; test the eigenspace dimension.",
+    "related": ["algebraic-multiplicity", "geometric-multiplicity", "diagonalization"], "example": "[[2,1],[0,2]] has algebraic multiplicity 2 and geometric multiplicity 1 for λ=2."
+  },
+  {
+    "id": "column-dimension", "name": "Column-space dimension equals rank",
+    "definition": "Rank is the number of vectors in any basis of the column span.",
+    "commands": "A.column_space().dimension(), A.rank()", "conditions": "Use column vectors in the same ambient field.",
+    "interpretation": "The dimension is always at most the number of rows and columns.", "mistakes": "If a basis must use original generators, use original pivot columns rather than columns of the RREF.",
+    "related": ["column-space", "basis", "dimension"], "example": "The span of (1,2,3) and (2,4,6) has dimension 1."
+  },
+  {
+    "id": "null-dimension", "name": "The null-space dimension equals nullity",
+    "definition": "Nullity is the dimension of the subspace of solutions to Ax = 0.",
+    "commands": "A.right_kernel().dimension(), A.ncols() - A.rank()", "conditions": "Use the right kernel for the standard column-vector map.",
+    "interpretation": "The dimension counts free variables and the vectors in a null-space basis.", "mistakes": "An empty basis represents the zero subspace, which contains the zero vector.",
+    "related": ["null-space", "nullity", "free-variables"], "example": "For the row [1, 2, 3], x₁ = −2x₂ − 3x₃ gives two free variables and nullity 2."
+  }
+]

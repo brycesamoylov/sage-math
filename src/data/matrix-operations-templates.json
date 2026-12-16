@@ -1,0 +1,205 @@
+[
+  {
+    "id": "addition",
+    "name": "Add or subtract matrices",
+    "category": "matrix-operations",
+    "description": "Add or subtract corresponding entries of matrices with the same dimensions.",
+    "keywords": [
+      "matrix addition",
+      "matrix subtraction"
+    ],
+    "synonyms": [
+      "add matrices",
+      "subtract matrices",
+      "matrix sum",
+      "matrix difference"
+    ],
+    "code": "# Combine entries at matching positions.\nshow({{A}} + {{B}})\nshow({{A}} - {{B}})",
+    "command": "{{A}} + {{B}}",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      },
+      {
+        "name": "B",
+        "type": "matrix",
+        "description": "Enter the second matrix by rows.",
+        "example": "matrix(QQ, [[2, 0], [1, 3]])"
+      }
+    ],
+    "explanation": "Add or subtract corresponding entries of matrices with the same dimensions.",
+    "interpretation": "Each output has the same shape as the input matrices.",
+    "related": [
+      "multiplication",
+      "scalar-multiplication"
+    ]
+  },
+  {
+    "id": "multiplication",
+    "name": "Multiply matrices",
+    "category": "matrix-operations",
+    "description": "Take dot products of rows of the first matrix with columns of the second matrix.",
+    "keywords": [
+      "matrix multiplication",
+      "matrix product"
+    ],
+    "synonyms": [
+      "multiply matrices",
+      "multiply"
+    ],
+    "code": "# The order of the factors matters.\nshow({{A}} * {{B}})",
+    "command": "{{A}} * {{B}}",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      },
+      {
+        "name": "B",
+        "type": "matrix",
+        "description": "Enter the second matrix by rows.",
+        "example": "matrix(QQ, [[2, 0], [1, 3]])"
+      }
+    ],
+    "explanation": "Take dot products of rows of the first matrix with columns of the second matrix.",
+    "interpretation": "The inner dimensions must agree. The result has the first matrix’s row count and the second matrix’s column count.",
+    "related": [
+      "composition"
+    ]
+  },
+  {
+    "id": "scalar-multiplication",
+    "name": "Multiply a matrix by a scalar",
+    "category": "matrix-operations",
+    "description": "Multiply every entry of the matrix by the scalar.",
+    "keywords": [
+      "scalar multiplication",
+      "scale a matrix"
+    ],
+    "synonyms": [
+      "matrix scalar"
+    ],
+    "code": "# Scale all entries.\nshow({{c}} * {{A}})",
+    "command": "{{c}} * {{A}}",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      },
+      {
+        "name": "c",
+        "type": "scalar",
+        "description": "Enter the scale factor.",
+        "example": "3"
+      }
+    ],
+    "explanation": "Multiply every entry of the matrix by the scalar.",
+    "interpretation": "The shape is preserved and each entry is scaled by the same factor.",
+    "related": [
+      "scaling"
+    ]
+  },
+  {
+    "id": "transpose",
+    "name": "Transpose a matrix",
+    "category": "matrix-operations",
+    "description": "Exchange rows and columns.",
+    "keywords": [
+      "transpose",
+      "matrix transpose"
+    ],
+    "synonyms": [
+      "swap rows and columns",
+      "transposition"
+    ],
+    "code": "# Interchange rows and columns.\nshow({{A}}.transpose())",
+    "command": "{{A}}.transpose()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      }
+    ],
+    "explanation": "Exchange rows and columns.",
+    "interpretation": "Entry (i, j) moves to (j, i). An m × n matrix becomes n × m.",
+    "related": [
+      "row-space",
+      "column-space"
+    ]
+  },
+  {
+    "id": "matrix-power",
+    "name": "Compute a matrix power",
+    "category": "matrix-operations",
+    "description": "Multiply the square matrix by itself repeatedly. The zeroth power is the identity.",
+    "keywords": [
+      "matrix power",
+      "matrix powers"
+    ],
+    "synonyms": [
+      "raise matrix to a power",
+      "power"
+    ],
+    "code": "# Use a square matrix for repeated multiplication.\nshow({{A}}^{{n}})",
+    "command": "{{A}}^{{n}}",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      },
+      {
+        "name": "n",
+        "type": "scalar",
+        "description": "Enter an integer exponent. Negative powers require an invertible matrix.",
+        "example": "3"
+      }
+    ],
+    "explanation": "Multiply the square matrix by itself repeatedly. The zeroth power is the identity.",
+    "interpretation": "Sage’s ^ operator computes the matrix power. A negative exponent uses the inverse.",
+    "related": [
+      "diagonal-power",
+      "inverse"
+    ]
+  },
+  {
+    "id": "inverse",
+    "name": "Find a matrix inverse",
+    "category": "matrix-operations",
+    "description": "Find X with AX = XA = I for a square invertible matrix.",
+    "keywords": [
+      "inverse",
+      "matrix inverse"
+    ],
+    "synonyms": [
+      "invert matrix",
+      "inverse matrix"
+    ],
+    "code": "# Check invertibility before computing the inverse.\nif {{A}}.is_square() and {{A}}.is_invertible():\n    inverse_matrix = {{A}}.inverse()\n    show(inverse_matrix)\n    show({{A}} * inverse_matrix)\nelse:\n    print(\"No two-sided inverse.\")",
+    "command": "{{A}}.inverse()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the matrix by rows.",
+        "example": "matrix(QQ, [[1, 2], [3, 4]])"
+      }
+    ],
+    "explanation": "Find X with AX = XA = I for a square invertible matrix.",
+    "interpretation": "The identity in the second output verifies the inverse. A singular matrix has no inverse.",
+    "related": [
+      "determinant",
+      "invertible"
+    ]
+  }
+]

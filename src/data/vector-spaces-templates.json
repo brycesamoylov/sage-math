@@ -1,0 +1,361 @@
+[
+  {
+    "id": "span",
+    "name": "Check membership in a span",
+    "category": "vector-spaces",
+    "description": "Treat the given vectors as columns and test whether b belongs to their column space.",
+    "keywords": [
+      "span",
+      "in span"
+    ],
+    "synonyms": [
+      "belongs to the span",
+      "span membership",
+      "linear combination",
+      "column span"
+    ],
+    "code": "# The span of the columns is the column space.\nshow({{A}}.augment({{b}}.column(), subdivide=True).rref())\nprint(\"In span:\", {{b}} in {{A}}.column_space())",
+    "command": "{{b}} in {{A}}.column_space()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "b",
+        "type": "vector",
+        "description": "Enter the right-hand-side vector.",
+        "example": "vector(QQ, [3, 6, 1])"
+      }
+    ],
+    "explanation": "Treat the given vectors as columns and test whether b belongs to their column space.",
+    "interpretation": "True means b is a linear combination of the columns. The augmented RREF gives the equations for its coefficients.",
+    "related": [
+      "spans-codomain",
+      "consistency"
+    ]
+  },
+  {
+    "id": "spans-codomain",
+    "name": "Check whether columns span the codomain",
+    "category": "vector-spaces",
+    "description": "Compare rank with the number of rows, the dimension of the natural codomain.",
+    "keywords": [
+      "spans the codomain",
+      "span r3"
+    ],
+    "synonyms": [
+      "span r2",
+      "span rn",
+      "full row rank",
+      "span the codomain",
+      "span r"
+    ],
+    "code": "# A pivot in each row means the image is the whole codomain.\nprint(\"Spans the codomain:\", {{A}}.rank() == {{A}}.nrows())",
+    "command": "{{A}}.rank() == {{A}}.nrows()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Compare rank with the number of rows, the dimension of the natural codomain.",
+    "interpretation": "True means the columns span the full codomain. For R³, also verify that the matrix has three rows.",
+    "related": [
+      "onto",
+      "span"
+    ]
+  },
+  {
+    "id": "linear-independence",
+    "name": "Check linear independence",
+    "category": "vector-spaces",
+    "description": "Place the vectors in columns and compare their rank with the number of columns.",
+    "keywords": [
+      "independent",
+      "linear independence"
+    ],
+    "synonyms": [
+      "linearly independent",
+      "independence",
+      "are vectors independent"
+    ],
+    "code": "# Check whether every column contains a pivot.\nshow({{A}}.rref())\nprint(\"Rank:\", {{A}}.rank())\nprint(\"Number of columns:\", {{A}}.ncols())\nprint(\"Linearly independent:\", {{A}}.rank() == {{A}}.ncols())",
+    "command": "{{A}}.rank() == {{A}}.ncols()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Place the vectors in columns and compare their rank with the number of columns.",
+    "interpretation": "If every column pivots, the columns are linearly independent. Otherwise a free variable yields a nonzero dependence relation.",
+    "related": [
+      "linear-dependence",
+      "pivots",
+      "one-to-one"
+    ]
+  },
+  {
+    "id": "linear-dependence",
+    "name": "Find a dependence relation",
+    "category": "vector-spaces",
+    "description": "Compute the right kernel of the matrix whose columns are the vectors.",
+    "keywords": [
+      "dependent",
+      "linear dependence"
+    ],
+    "synonyms": [
+      "linearly dependent",
+      "dependence relation"
+    ],
+    "code": "# Right-kernel vectors give dependence coefficients.\nrelations = {{A}}.right_kernel().basis()\nprint(\"Dependent:\", bool(relations))\nshow(relations)",
+    "command": "{{A}}.rank() < {{A}}.ncols()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Compute the right kernel of the matrix whose columns are the vectors.",
+    "interpretation": "Every nonzero vector in the kernel gives coefficients of a linear combination equal to zero. An empty basis indicates independence.",
+    "related": [
+      "linear-independence",
+      "null-space"
+    ]
+  },
+  {
+    "id": "basis",
+    "name": "Find a basis from the original vectors",
+    "category": "vector-spaces",
+    "description": "Find pivot indices by row reduction and select the corresponding original columns.",
+    "keywords": [
+      "basis",
+      "basis from vectors"
+    ],
+    "synonyms": [
+      "basis of span",
+      "basis of a span"
+    ],
+    "code": "# Select pivot columns from the original matrix.\nshow([{{A}}.column(j) for j in {{A}}.pivots()])",
+    "command": "[{{A}}.column(j) for j in {{A}}.pivots()]",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Find pivot indices by row reduction and select the corresponding original columns.",
+    "interpretation": "The selected original columns span the same space and are independent.",
+    "related": [
+      "pivots",
+      "column-space",
+      "dimension"
+    ]
+  },
+  {
+    "id": "dimension",
+    "name": "Find the dimension of a span",
+    "category": "vector-spaces",
+    "description": "Take the rank of the matrix whose columns generate the span.",
+    "keywords": [
+      "dimension",
+      "dimension of a span"
+    ],
+    "synonyms": [
+      "dimension of the column space",
+      "column space dimension",
+      "dim"
+    ],
+    "code": "# Rank gives the dimension of the column span.\nprint(\"Dimension:\", {{A}}.column_space().dimension())",
+    "command": "{{A}}.rank()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Take the rank of the matrix whose columns generate the span.",
+    "interpretation": "The dimension equals the number of vectors in any basis of the span.",
+    "related": [
+      "basis",
+      "rank",
+      "nullity"
+    ]
+  },
+  {
+    "id": "subspace",
+    "name": "Check subspace containment",
+    "category": "vector-spaces",
+    "description": "Test whether each generator of the candidate subspace lies in the larger column span.",
+    "keywords": [
+      "subspace",
+      "subspaces"
+    ],
+    "synonyms": [
+      "subspace containment",
+      "is subspace",
+      "subset of a span"
+    ],
+    "code": "# Membership of all generators suffices for containment.\nambient_span = {{A}}.column_space()\nprint(\"Contained:\", all(w in ambient_span for w in {{B}}.columns()))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      },
+      {
+        "name": "B",
+        "type": "matrix",
+        "description": "Enter generators for the candidate subspace as columns.",
+        "example": "matrix(QQ, [[1], [2], [0]])"
+      }
+    ],
+    "explanation": "Test whether each generator of the candidate subspace lies in the larger column span.",
+    "interpretation": "True means the whole candidate span lies in the other space. A span is itself a subspace.",
+    "related": [
+      "span",
+      "basis"
+    ]
+  },
+  {
+    "id": "column-space",
+    "name": "Find a basis for the column space",
+    "category": "vector-spaces",
+    "description": "Find a basis of the image of the matrix by taking its column space.",
+    "keywords": [
+      "column space",
+      "columnspace"
+    ],
+    "synonyms": [
+      "col space",
+      "colspace",
+      "basis for column space"
+    ],
+    "code": "# Ask Sage for a basis of the column space.\nshow({{A}}.column_space().basis())",
+    "command": "{{A}}.column_space().basis()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Find a basis of the image of the matrix by taking its column space.",
+    "interpretation": "Sage may return a basis different from the original pivot columns. The number of basis vectors is the rank.",
+    "related": [
+      "basis",
+      "dimension",
+      "image"
+    ]
+  },
+  {
+    "id": "row-space",
+    "name": "Find a basis for the row space",
+    "category": "vector-spaces",
+    "description": "Find the span of all the rows of the matrix.",
+    "keywords": [
+      "row space",
+      "rowspace"
+    ],
+    "synonyms": [
+      "basis of row space",
+      "row basis"
+    ],
+    "code": "# Ask Sage for a basis of the row space.\nshow({{A}}.row_space().basis())",
+    "command": "{{A}}.row_space().basis()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Find the span of all the rows of the matrix.",
+    "interpretation": "The nonzero rows in the reduced row echelon form give a basis. Its dimension is the rank.",
+    "related": [
+      "rank",
+      "column-space"
+    ]
+  },
+  {
+    "id": "null-space",
+    "name": "Find a basis for the null space",
+    "category": "vector-spaces",
+    "description": "Find all x with Ax = 0 by computing the right kernel.",
+    "keywords": [
+      "null space",
+      "nullspace"
+    ],
+    "synonyms": [
+      "right kernel",
+      "kernel basis",
+      "basis for the null space",
+      "homogeneous kernel"
+    ],
+    "code": "# Read homogeneous constraints from RREF and compute a basis.\nshow({{A}}.rref())\nshow({{A}}.right_kernel().basis())\nprint(\"Nullity:\", {{A}}.ncols() - {{A}}.rank())",
+    "command": "{{A}}.right_kernel().basis()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Find all x with Ax = 0 by computing the right kernel.",
+    "interpretation": "A basis parametrizes every homogeneous solution. An empty basis represents the zero subspace.",
+    "related": [
+      "nullity",
+      "free-variables",
+      "kernel"
+    ]
+  },
+  {
+    "id": "nullity",
+    "name": "Find nullity",
+    "category": "vector-spaces",
+    "description": "Subtract rank from the number of columns by rank–nullity.",
+    "keywords": [
+      "nullity",
+      "dimension of null space"
+    ],
+    "synonyms": [
+      "dimension of the null space",
+      "null space dimension",
+      "rank nullity"
+    ],
+    "code": "# ncols gives the domain dimension.\nprint(\"Nullity:\", {{A}}.ncols() - {{A}}.rank())",
+    "command": "{{A}}.ncols() - {{A}}.rank()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter the vectors as columns of the matrix.",
+        "example": "matrix(QQ, [[1, 2, 3], [2, 4, 6], [0, 1, 1]])"
+      }
+    ],
+    "explanation": "Subtract rank from the number of columns by rank–nullity.",
+    "interpretation": "Nullity counts free variables in the homogeneous system and equals the right-kernel dimension.",
+    "related": [
+      "rank",
+      "null-space"
+    ]
+  }
+]

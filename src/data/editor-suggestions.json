@@ -1,0 +1,1844 @@
+[
+  {
+    "id": "column-space-basis",
+    "title": "Basis for Col({{A}})",
+    "category": "vector-spaces",
+    "keywords": [
+      "basis",
+      "column space",
+      "col",
+      "col space",
+      "column basis",
+      "basis col",
+      "basis vectors",
+      "pivot columns from original matrix"
+    ],
+    "description": "Row-reduce to find pivot positions, then select those columns from the original matrix.",
+    "meaning": "The displayed original columns are independent and span Col({{A}}). Sage numbers pivot indices from zero.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.rref())\nshow({{A}}.pivots())\nshow([{{A}}.column(i) for i in {{A}}.pivots()])",
+    "conditions": "Use a matrix over a field, such as QQ.",
+    "templateId": "column-space"
+  },
+  {
+    "id": "null-space-basis",
+    "title": "Basis for Nul({{A}})",
+    "category": "vector-spaces",
+    "keywords": [
+      "basis",
+      "basis null",
+      "null space",
+      "null basis",
+      "nullspace",
+      "nul",
+      "null",
+      "kernel",
+      "right kernel",
+      "basis vectors"
+    ],
+    "description": "Solve the homogeneous system. The free variables give the basis directions.",
+    "meaning": "All homogeneous solutions are linear combinations of these directions. An empty basis means the zero subspace.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.rref())\nshow({{A}}.right_kernel().basis())",
+    "conditions": "Use the coefficient matrix over a field.",
+    "templateId": "null-space"
+  },
+  {
+    "id": "row-space-basis",
+    "title": "Basis for row space",
+    "category": "vector-spaces",
+    "keywords": [
+      "basis",
+      "row space",
+      "rowspace",
+      "row basis",
+      "basis row",
+      "basis vectors"
+    ],
+    "description": "Take the nonzero rows of the reduced row echelon form.",
+    "meaning": "The displayed rows are independent and span the same row space as the original rows.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show([row for row in {{A}}.rref().rows() if not row.is_zero()])",
+    "conditions": "Use a matrix over a field.",
+    "templateId": "row-space"
+  },
+  {
+    "id": "basis-test",
+    "title": "Check if vectors form a basis",
+    "category": "vector-spaces",
+    "keywords": [
+      "basis",
+      "basis vectors",
+      "basis test",
+      "form basis",
+      "check basis",
+      "independent spanning"
+    ],
+    "description": "Place the vectors in columns. Check independence and whether the columns span the ambient space.",
+    "meaning": "Both tests must be true for these columns to form a basis of the whole ambient space.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Independent:\", {{A}}.rank() == {{A}}.ncols())\nprint(\"Spans the ambient space:\", {{A}}.rank() == {{A}}.nrows())\nprint(\"Basis of the ambient space:\", {{A}}.rank() == {{A}}.ncols() == {{A}}.nrows())",
+    "conditions": "Each column represents one vector.",
+    "templateId": "linear-independence"
+  },
+  {
+    "id": "column-dimension",
+    "title": "Column space dimension",
+    "category": "vector-spaces",
+    "keywords": [
+      "dimension",
+      "dimension col",
+      "col dimension",
+      "column space dimension",
+      "image dimension"
+    ],
+    "description": "Count the pivot columns. That count is the dimension of the column space.",
+    "meaning": "Rank counts independent directions in Col({{A}}). The number of rows gives the ambient dimension.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Column space dimension:\", {{A}}.rank())",
+    "conditions": "",
+    "templateId": "dimension"
+  },
+  {
+    "id": "null-dimension",
+    "title": "Null space dimension",
+    "category": "vector-spaces",
+    "keywords": [
+      "dimension",
+      "dimension null",
+      "null dimension",
+      "null space dimension",
+      "nullity",
+      "dimension nul",
+      "kernel dimension"
+    ],
+    "description": "Subtract the rank from the number of columns to count free variables.",
+    "meaning": "Nullity is the dimension of Nul({{A}}). It counts independent homogeneous solution directions.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Null space dimension:\", {{A}}.ncols() - {{A}}.rank())",
+    "conditions": "",
+    "templateId": "nullity"
+  },
+  {
+    "id": "ambient-dimension",
+    "title": "Ambient dimensions",
+    "category": "vector-spaces",
+    "keywords": [
+      "dimension",
+      "ambient dimension",
+      "ambient dimensions",
+      "ambient subspace",
+      "domain codomain",
+      "ambient space"
+    ],
+    "description": "Use the row and column counts to find the spaces containing Col and Nul.",
+    "meaning": "Columns live in the codomain and kernel vectors live in the domain. A subspace can have lower dimension than its ambient space.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(f\"Col is a subspace of R^{ {{A}}.nrows() }\")\nprint(f\"Nul is a subspace of R^{ {{A}}.ncols() }\")",
+    "conditions": "The displayed ambient spaces use real coordinates."
+  },
+  {
+    "id": "rank-nullity",
+    "title": "Rank and nullity",
+    "category": "vector-spaces",
+    "keywords": [
+      "rank nullity",
+      "rank-nullity",
+      "space dimensions",
+      "column and null dimensions",
+      "rank plus nullity"
+    ],
+    "description": "Find rank from the pivots and subtract from the number of columns.",
+    "meaning": "Rank is the dimension of Col({{A}}), nullity is the dimension of Nul({{A}}), and their sum is the domain dimension.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Column space dimension:\", {{A}}.rank())\nprint(\"Null space dimension:\", {{A}}.ncols() - {{A}}.rank())\nprint(\"Rank plus nullity:\", {{A}}.ncols())",
+    "conditions": "",
+    "templateId": "nullity"
+  },
+  {
+    "id": "space-geometry",
+    "title": "Geometry of the column and null spaces",
+    "category": "vector-spaces",
+    "keywords": [
+      "geometry",
+      "line",
+      "plane",
+      "subspace",
+      "geometric meaning",
+      "zero subspace",
+      "line plane",
+      "subspace geometry"
+    ],
+    "description": "Compare each space’s dimension with its ambient dimension to describe its shape.",
+    "meaning": "A zero-dimensional subspace is {0}. One and two dimensions give a line and plane through the origin. A nonhomogeneous solution set can be a translated line or plane.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "def {{geometry}}(label, dimension, ambient):\n    shape = {0: \"the zero subspace\", 1: \"a line through the origin\", 2: \"a plane through the origin\"}\n    print(f\"{label}: dimension {dimension} in R^{ambient}\")\n    if dimension in shape:\n        print(shape[dimension])\n    if dimension == ambient:\n        print(\"The entire ambient space\")\n{{geometry}}(\"Col\", {{A}}.rank(), {{A}}.nrows())\n{{geometry}}(\"Nul\", {{A}}.ncols() - {{A}}.rank(), {{A}}.ncols())",
+    "conditions": "Geometry is stated for real vector spaces.",
+    "locals": [
+      "geometry"
+    ]
+  },
+  {
+    "id": "rank",
+    "title": "Rank and pivot count",
+    "category": "vector-spaces",
+    "keywords": [
+      "rank",
+      "pivot count",
+      "matrix rank",
+      "number pivots"
+    ],
+    "description": "Count the leading positions in echelon form.",
+    "meaning": "The pivot count equals the number of independent columns and the dimension of the image.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Rank:\", {{A}}.rank())\nprint(\"Pivot count:\", len({{A}}.pivots()))",
+    "conditions": "",
+    "templateId": "rank"
+  },
+  {
+    "id": "independence",
+    "title": "Check column independence",
+    "category": "vector-spaces",
+    "keywords": [
+      "independent",
+      "independence",
+      "linear independence",
+      "linearly independent",
+      "column independence"
+    ],
+    "description": "Check whether the rank equals the number of columns.",
+    "meaning": "True means every column has a pivot and Ax = 0 has only the zero solution.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.rank() == {{A}}.ncols())",
+    "conditions": "",
+    "templateId": "linear-independence"
+  },
+  {
+    "id": "dependence",
+    "title": "Find a dependence relation",
+    "category": "vector-spaces",
+    "keywords": [
+      "dependent",
+      "dependence",
+      "linear dependence",
+      "linearly dependent",
+      "dependence relation"
+    ],
+    "description": "Find the right-kernel basis for the matrix of column vectors.",
+    "meaning": "Each nonzero basis vector gives coefficients for a combination of the columns equal to zero.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Dependent:\", {{A}}.rank() < {{A}}.ncols())\nshow({{A}}.right_kernel().basis())",
+    "conditions": "",
+    "templateId": "linear-dependence"
+  },
+  {
+    "id": "scalar-multiple",
+    "title": "Check whether one vector is a scalar multiple",
+    "category": "vector-spaces",
+    "keywords": [
+      "scalar multiple",
+      "parallel vectors",
+      "multiple vectors",
+      "proportional vectors"
+    ],
+    "description": "Check whether the second vector lies in the span of the first.",
+    "meaning": "True means the second is a multiple of the first. The span of the zero vector is just {0}.",
+    "inputs": [
+      {
+        "key": "u",
+        "type": "vector",
+        "label": "first vector"
+      },
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "second vector",
+        "matches": "u.length"
+      }
+    ],
+    "code": "show({{v}} in matrix({{u}}.row()).transpose().column_space())",
+    "conditions": "Use vectors of equal length over a common field."
+  },
+  {
+    "id": "span-membership",
+    "title": "Check span membership",
+    "category": "vector-spaces",
+    "keywords": [
+      "span",
+      "span membership",
+      "span b",
+      "belongs",
+      "belongs to span",
+      "membership",
+      "linear combination",
+      "in span"
+    ],
+    "description": "Put the generators in columns and test whether the target lies in the column space.",
+    "meaning": "True means the target is a linear combination of the columns. An augmented pivot would rule that out.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "right-hand-side or target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "code": "show({{b}} in {{A}}.column_space())",
+    "conditions": "The target must have one entry per row.",
+    "templateId": "span"
+  },
+  {
+    "id": "span-entire",
+    "title": "Check spanning the ambient space",
+    "category": "vector-spaces",
+    "keywords": [
+      "span",
+      "spans",
+      "span ambient",
+      "span r2",
+      "span r3",
+      "span rn",
+      "span r",
+      "entire space",
+      "full row rank",
+      "spanning codomain"
+    ],
+    "description": "Check for a pivot in every row. An explicit ambient dimension also gives the required row count.",
+    "meaning": "True means every vector in the specified ambient space is in the column span.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{ambientTest}}{{A}}.rank() == {{A}}.nrows())",
+    "conditions": "The generators are columns.",
+    "templateId": "spans-codomain",
+    "ambientInput": "A"
+  },
+  {
+    "id": "rref",
+    "title": "Reduce to RREF",
+    "category": "systems",
+    "keywords": [
+      "rref",
+      "row reduce",
+      "row reduction",
+      "gaussian elimination",
+      "reduced row echelon form"
+    ],
+    "description": "Use elementary row operations to reduce to leading ones with zeros above and below.",
+    "meaning": "Leading ones mark pivot columns. For a coefficient matrix, the remaining columns identify free variables.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.rref())",
+    "conditions": "Use a matrix over a field.",
+    "templateId": "rref"
+  },
+  {
+    "id": "augmented",
+    "title": "Build and reduce the augmented matrix",
+    "category": "systems",
+    "keywords": [
+      "augmented matrix",
+      "augment",
+      "augmented rref",
+      "augmented system",
+      "augment b"
+    ],
+    "description": "Append the right-hand side as a column, then row-reduce the whole system.",
+    "meaning": "A leading one in the appended column represents a contradictory equation.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "right-hand-side or target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "code": "show({{A}}.augment({{b}}.column(), subdivide=True).rref())",
+    "conditions": "",
+    "templateId": "augmented"
+  },
+  {
+    "id": "consistency",
+    "title": "Check whether the system is consistent",
+    "category": "systems",
+    "keywords": [
+      "consistency",
+      "consistent",
+      "inconsistent",
+      "contradictory row",
+      "ax b",
+      "system consistent",
+      "has solution"
+    ],
+    "description": "Compare coefficient and augmented ranks. A new pivot in the last column makes the system inconsistent.",
+    "meaning": "Equal ranks mean a solution exists. Unequal ranks mean some equation reduces to 0 = a nonzero value.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "right-hand-side or target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "code": "show({{A}}.augment({{b}}.column(), subdivide=True).rref())\nprint(\"Consistent:\", {{A}}.rank() == {{A}}.augment({{b}}.column()).rank())",
+    "conditions": "",
+    "templateId": "consistency"
+  },
+  {
+    "id": "solution-count",
+    "title": "Classify the number of solutions",
+    "category": "systems",
+    "keywords": [
+      "unique solution",
+      "infinite solutions",
+      "infinitely many solutions",
+      "no solutions",
+      "no solution",
+      "classify solutions",
+      "solution count",
+      "number of solutions"
+    ],
+    "description": "Check consistency first. Then count the free variables in the coefficient matrix.",
+    "meaning": "An inconsistent system has no solution. Over the reals, a consistent system has a unique solution with zero free variables and infinitely many otherwise.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "right-hand-side or target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "code": "if {{A}}.rank() != {{A}}.augment({{b}}.column()).rank():\n    print(\"No solutions\")\nelif {{A}}.rank() == {{A}}.ncols():\n    print(\"Unique solution\")\nelse:\n    print(\"Infinitely many solutions over R; free variables:\", {{A}}.ncols() - {{A}}.rank())",
+    "conditions": "The solution count assumes real or rational scalars.",
+    "templateId": "solution-types"
+  },
+  {
+    "id": "homogeneous",
+    "title": "Solve a homogeneous system",
+    "category": "systems",
+    "keywords": [
+      "homogeneous",
+      "homogeneous system",
+      "ax 0",
+      "ax equals 0",
+      "trivial solution",
+      "homogeneous solution"
+    ],
+    "description": "Use the right kernel to solve Ax = 0. The zero vector always solves the system.",
+    "meaning": "Every homogeneous solution is a combination of the basis directions. No directions means only the zero solution.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.right_kernel().basis())\nprint(\"Free variables:\", {{A}}.ncols() - {{A}}.rank())",
+    "conditions": "Use the coefficient matrix.",
+    "templateId": "null-space"
+  },
+  {
+    "id": "particular-solution",
+    "title": "Find one solution or combination",
+    "category": "systems",
+    "keywords": [
+      "particular solution",
+      "solve system",
+      "ax b",
+      "express as",
+      "linear combination coefficients",
+      "preimage solve"
+    ],
+    "description": "Check membership in the column space, then solve for one vector of coefficients.",
+    "meaning": "The output gives one solution. For a linear combination, its entries are the weights of the original columns.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "right-hand-side or target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "code": "if {{A}}.rank() == {{A}}.augment({{b}}.column()).rank():\n    show({{A}}.solve_right({{b}}))\nelse:\n    print(\"No solution\")",
+    "conditions": "The target needs one entry per row.",
+    "templateId": "particular-solution"
+  },
+  {
+    "id": "general-solution",
+    "title": "Find the general solution",
+    "category": "systems",
+    "keywords": [
+      "general solution",
+      "parametric vector form",
+      "parametric form",
+      "all solutions",
+      "solution set",
+      "general parametric solution"
+    ],
+    "description": "Check consistency, then add an arbitrary combination of all kernel directions to one particular solution.",
+    "meaning": "Each basis direction gets its own parameter. A nonzero particular solution can translate the solution line or plane away from the origin.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "right-hand-side or target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "code": "def {{parametric}}(coefficients, target):\n    if coefficients.rank() != coefficients.augment(target.column()).rank():\n        print(\"No solution\")\n        return\n    particular = coefficients.solve_right(target)\n    directions = list(coefficients.right_kernel().basis())\n    print(\"Particular solution:\")\n    show(particular)\n    for i, direction in enumerate(directions, 1):\n        print(f\"Direction for t{i}:\")\n        show(direction)\n    if directions:\n        parameters = [SR.var(f\"t{i}\") for i in range(1, len(directions) + 1)]\n        homogeneous = sum((parameter * vector(SR, list(direction)) for parameter, direction in zip(parameters, directions)), zero_vector(SR, len(particular)))\n        print(\"General solution:\")\n        show(vector(SR, list(particular)) + homogeneous)\n    else:\n        print(\"Unique solution\")\n{{parametric}}({{A}}, {{b}})",
+    "conditions": "Work over a field. Directions use the domain coordinates.",
+    "locals": [
+      "parametric"
+    ],
+    "templateId": "general-solution"
+  },
+  {
+    "id": "free-variables",
+    "title": "Find free variables",
+    "category": "systems",
+    "keywords": [
+      "free variables",
+      "free variable",
+      "nonpivot columns",
+      "non pivot columns",
+      "free parameters"
+    ],
+    "description": "Find coefficient columns without a pivot, excluding any right-hand-side column.",
+    "meaning": "The printed one-based indices label variables that may be chosen freely when the system is consistent.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Free variable numbers:\", [i + 1 for i in range({{A}}.ncols()) if i not in {{A}}.pivots()])",
+    "conditions": "Pass the coefficient matrix without the augmentation.",
+    "templateId": "free-variables"
+  },
+  {
+    "id": "pivot-variables",
+    "title": "Find pivot variables",
+    "category": "systems",
+    "keywords": [
+      "pivot variables",
+      "pivot columns",
+      "pivots",
+      "basic variables",
+      "leading variables"
+    ],
+    "description": "Find the columns containing the leading entries of the row echelon form.",
+    "meaning": "The printed one-based indices label the basic variables. Their values are determined once the free variables are chosen.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "print(\"Pivot variable numbers:\", [i + 1 for i in {{A}}.pivots()])",
+    "conditions": "Pass the coefficient matrix without the augmentation.",
+    "templateId": "pivots"
+  },
+  {
+    "id": "determinant",
+    "title": "Calculate the determinant",
+    "category": "determinants",
+    "keywords": [
+      "det",
+      "determinant",
+      "calculate det",
+      "signed volume"
+    ],
+    "description": "Compute the determinant to measure signed volume scaling.",
+    "meaning": "A nonzero determinant means the square matrix is invertible over its field.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "show({{A}}.det())",
+    "conditions": "Requires a square matrix over a field.",
+    "templateId": "determinant"
+  },
+  {
+    "id": "invertibility",
+    "title": "Check invertibility",
+    "category": "determinants",
+    "keywords": [
+      "invertible",
+      "invertibility",
+      "singular",
+      "nonsingular",
+      "non singular",
+      "invertibility pivots"
+    ],
+    "description": "Compute the determinant and check for a pivot in every row and column.",
+    "meaning": "For a square matrix over a field, a nonzero determinant, full rank, and an invertible matrix are equivalent.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "show({{A}}.det())\nshow({{A}}.is_invertible())\nshow({{A}}.rref())",
+    "conditions": "Requires a square matrix over a field.",
+    "templateId": "invertible"
+  },
+  {
+    "id": "inverse",
+    "title": "Find the inverse",
+    "category": "matrix-operations",
+    "keywords": [
+      "inverse",
+      "invert matrix",
+      "matrix inverse",
+      "inverse matrix"
+    ],
+    "description": "Check invertibility before finding the matrix that multiplies with the input to give the identity.",
+    "meaning": "If an inverse exists, the second output is the identity and verifies the result.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "if {{A}}.is_invertible():\n    show({{A}}.inverse())\n    show({{A}} * {{A}}.inverse())\nelse:\n    print(\"The matrix is singular\")",
+    "conditions": "Requires a square matrix over a field.",
+    "templateId": "inverse"
+  },
+  {
+    "id": "transpose",
+    "title": "Transpose a matrix",
+    "category": "matrix-operations",
+    "keywords": [
+      "transpose",
+      "swap rows columns",
+      "matrix transpose"
+    ],
+    "description": "Interchange rows and columns.",
+    "meaning": "The result has one row per original column and one column per original row.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.transpose())",
+    "conditions": "",
+    "templateId": "transpose"
+  },
+  {
+    "id": "multiplication",
+    "title": "Multiply two matrices",
+    "category": "matrix-operations",
+    "keywords": [
+      "matrix multiplication",
+      "matrix product",
+      "multiply",
+      "multiply matrices"
+    ],
+    "description": "Take dot products between rows of the left factor and columns of the right factor.",
+    "meaning": "The result takes its row count from the left matrix and its column count from the right matrix.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "B",
+        "type": "matrix",
+        "label": "right factor",
+        "matches": "A.columns",
+        "matchAxis": "rows"
+      }
+    ],
+    "code": "show({{A}} * {{B}})",
+    "conditions": "The inner dimensions must agree.",
+    "templateId": "multiplication"
+  },
+  {
+    "id": "identity",
+    "title": "Build the identity on the domain",
+    "category": "matrix-operations",
+    "keywords": [
+      "identity",
+      "identity matrix",
+      "unit matrix"
+    ],
+    "description": "Build an identity with size equal to the number of input coordinates.",
+    "meaning": "Applying the identity preserves every vector in the domain.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show(identity_matrix({{A}}.base_ring(), {{A}}.ncols()))",
+    "conditions": ""
+  },
+  {
+    "id": "symbolic-det",
+    "title": "Symbolic determinant and singular parameter values",
+    "category": "determinants",
+    "keywords": [
+      "det k",
+      "det parameter",
+      "symbolic determinant",
+      "det with k",
+      "determinant with k",
+      "parameter",
+      "singular parameter",
+      "solve for k",
+      "values of k",
+      "make singular",
+      "parameter dependent matrix",
+      "parameter determinant",
+      "matrix with parameter"
+    ],
+    "description": "Expand the determinant as a function of the parameter, then find where it vanishes.",
+    "meaning": "Roots make the matrix singular. A zero polynomial makes every parameter value singular. Keep roots in the field required by the problem.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      },
+      {
+        "key": "k",
+        "type": "symbolic",
+        "label": "symbolic matrix parameter"
+      }
+    ],
+    "code": "def {{singular_values}}(square_matrix, parameter):\n    parameter = SR(parameter)\n    determinant = SR(square_matrix.det()).expand()\n    show(determinant)\n    if determinant == 0:\n        print(\"Singular for every parameter value\")\n    elif parameter not in determinant.variables():\n        print(\"No singular parameter values\")\n    else:\n        show(solve(determinant == 0, parameter))\n{{singular_values}}({{A}}, {{k}})",
+    "conditions": "Use a square matrix and a symbolic parameter, e.g. created with var.",
+    "locals": [
+      "singular_values"
+    ],
+    "templateId": "singular-parameter"
+  },
+  {
+    "id": "standard-matrix",
+    "title": "Construct a standard transformation matrix",
+    "category": "transformations",
+    "keywords": [
+      "transformation",
+      "standard matrix",
+      "standard transformation matrix",
+      "basis images",
+      "construct transformation"
+    ],
+    "description": "Put the images of the standard basis vectors in columns and in basis order.",
+    "meaning": "Multiplying the resulting matrix by input coordinates gives the transformation’s output.",
+    "inputs": [
+      {
+        "key": "v1",
+        "type": "vector",
+        "label": "image of the first basis vector"
+      },
+      {
+        "key": "v2",
+        "type": "vector",
+        "label": "image of the second basis vector",
+        "matches": "v1.length"
+      }
+    ],
+    "code": "# Add more rows to this list for a larger domain before transposing.\nshow(matrix([{{v1}}, {{v2}}]).transpose())",
+    "conditions": "This snippet starts with a two-dimensional domain.",
+    "templateId": "standard-matrix"
+  },
+  {
+    "id": "apply-transformation",
+    "title": "Apply a matrix transformation",
+    "category": "transformations",
+    "keywords": [
+      "apply transformation",
+      "transform vector",
+      "image of vector",
+      "map vector",
+      "evaluate transformation"
+    ],
+    "description": "Multiply the standard matrix by the input vector.",
+    "meaning": "The result is the image of the chosen vector, expressed in the codomain coordinates.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "vector to transform",
+        "matches": "A.columns"
+      }
+    ],
+    "code": "show({{A}} * {{v}})",
+    "conditions": "The vector length must match the column count."
+  },
+  {
+    "id": "image",
+    "title": "Find the image of a transformation",
+    "category": "transformations",
+    "keywords": [
+      "image",
+      "range",
+      "transformation image",
+      "image space"
+    ],
+    "description": "Take a basis of the column space and compute its dimension.",
+    "meaning": "The basis spans all possible outputs. The rank is the dimension of that image.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.column_space().basis())\nprint(\"Image dimension:\", {{A}}.rank())",
+    "conditions": "",
+    "templateId": "image"
+  },
+  {
+    "id": "preimage",
+    "title": "Find the preimage of a vector",
+    "category": "transformations",
+    "keywords": [
+      "preimage",
+      "inverse image",
+      "input for output"
+    ],
+    "description": "Check that the target belongs to the image, then find one preimage and the kernel directions.",
+    "meaning": "Every preimage is one particular input plus a kernel vector. A target outside the image has no preimage.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "right-hand-side or target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "code": "if {{b}} in {{A}}.column_space():\n    show({{A}}.solve_right({{b}}))\n    show({{A}}.right_kernel().basis())\nelse:\n    print(\"No preimage\")",
+    "conditions": "",
+    "templateId": "general-solution"
+  },
+  {
+    "id": "one-to-one",
+    "title": "Check whether the transformation is one-to-one",
+    "category": "transformations",
+    "keywords": [
+      "one to one",
+      "injective",
+      "injectivity",
+      "trivial kernel"
+    ],
+    "description": "Check whether every column has a pivot, equivalently whether the kernel contains only zero.",
+    "meaning": "True means distinct inputs have distinct outputs.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.rank() == {{A}}.ncols())",
+    "conditions": "",
+    "templateId": "one-to-one"
+  },
+  {
+    "id": "onto",
+    "title": "Check whether the transformation is onto",
+    "category": "transformations",
+    "keywords": [
+      "onto",
+      "surjective",
+      "surjectivity",
+      "codomain",
+      "spans codomain"
+    ],
+    "description": "Check whether the rank equals the row count, which is the codomain dimension.",
+    "meaning": "True means the column space is the entire codomain.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      }
+    ],
+    "code": "show({{A}}.rank() == {{A}}.nrows())",
+    "conditions": "",
+    "templateId": "onto"
+  },
+  {
+    "id": "rotation",
+    "title": "Build a planar rotation matrix",
+    "category": "transformations",
+    "keywords": [
+      "rotation",
+      "rotation matrix",
+      "rotate",
+      "counterclockwise"
+    ],
+    "description": "Place cosine and sine in the standard counterclockwise rotation pattern.",
+    "meaning": "This matrix turns real plane vectors by the given angle in radians and preserves lengths.",
+    "inputs": [
+      {
+        "key": "theta",
+        "type": "scalar",
+        "label": "rotation angle in radians",
+        "accepts": [
+          "symbolic"
+        ],
+        "aliases": [
+          "angle"
+        ]
+      }
+    ],
+    "code": "show(matrix(SR, [[cos({{theta}}), -sin({{theta}})], [sin({{theta}}), cos({{theta}})]]))",
+    "conditions": "",
+    "templateId": "rotation"
+  },
+  {
+    "id": "reflection",
+    "title": "Reflect across a line through the origin",
+    "category": "transformations",
+    "keywords": [
+      "reflection",
+      "reflect",
+      "reflection matrix",
+      "mirror"
+    ],
+    "description": "Construct twice the projection onto the line minus the identity.",
+    "meaning": "The component along the line is preserved and the perpendicular component reverses.",
+    "inputs": [
+      {
+        "key": "u",
+        "type": "vector",
+        "label": "nonzero direction of the line"
+      }
+    ],
+    "code": "if not {{u}}.is_zero():\n    show(2 * {{u}}.column() * {{u}}.row() / {{u}}.dot_product({{u}}) - identity_matrix({{u}}.base_ring(), len({{u}})))\nelse:\n    print(\"Choose a nonzero direction\")",
+    "conditions": "Use a nonzero real direction vector.",
+    "templateId": "reflection"
+  },
+  {
+    "id": "scaling",
+    "title": "Build a coordinate scaling matrix",
+    "category": "transformations",
+    "keywords": [
+      "scaling",
+      "scaling matrix",
+      "scale",
+      "dilation",
+      "stretch"
+    ],
+    "description": "Put the independent coordinate factors on the diagonal.",
+    "meaning": "Each output coordinate is its input coordinate times its factor.",
+    "inputs": [
+      {
+        "key": "sx",
+        "type": "scalar",
+        "label": "horizontal scale factor",
+        "aliases": [
+          "scale_x"
+        ]
+      },
+      {
+        "key": "sy",
+        "type": "scalar",
+        "label": "vertical scale factor",
+        "aliases": [
+          "scale_y"
+        ]
+      }
+    ],
+    "code": "show(diagonal_matrix([{{sx}}, {{sy}}]))",
+    "conditions": "Use one factor per coordinate.",
+    "templateId": "scaling"
+  },
+  {
+    "id": "composition",
+    "title": "Compose two transformations",
+    "category": "transformations",
+    "keywords": [
+      "composition",
+      "compose",
+      "compose transformations",
+      "composite map"
+    ],
+    "description": "Put the matrix acting first on the right side of the product.",
+    "meaning": "The product applies the right map first, followed by the left map.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "coefficient or column matrix"
+      },
+      {
+        "key": "B",
+        "type": "matrix",
+        "label": "matrix acting first",
+        "matches": "A.columns",
+        "matchAxis": "rows"
+      }
+    ],
+    "code": "show({{A}} * {{B}})",
+    "conditions": "The inner dimensions must agree.",
+    "templateId": "composition"
+  },
+  {
+    "id": "basis-coordinates",
+    "title": "Convert to basis coordinates",
+    "category": "transformations",
+    "keywords": [
+      "coordinates",
+      "basis coordinates",
+      "change of basis",
+      "standard to basis",
+      "coordinates in basis"
+    ],
+    "description": "Put basis vectors in the columns of P and solve Pc = v.",
+    "meaning": "The entries of c are the weights of the basis vectors that reconstruct the standard-coordinate vector.",
+    "inputs": [
+      {
+        "key": "P",
+        "type": "matrix",
+        "label": "square basis matrix",
+        "square": true
+      },
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "standard-coordinate vector",
+        "matches": "P.rows"
+      }
+    ],
+    "code": "if {{P}}.is_invertible():\n    show({{P}}.solve_right({{v}}))\nelse:\n    print(\"The columns do not form a basis of the ambient space\")",
+    "conditions": "P needs independent basis columns spanning the ambient space."
+  },
+  {
+    "id": "standard-coordinates",
+    "title": "Convert to standard coordinates",
+    "category": "transformations",
+    "keywords": [
+      "coordinates",
+      "basis coordinates",
+      "basis to standard",
+      "standard coordinates",
+      "change of basis"
+    ],
+    "description": "Multiply the matrix of basis columns by the coordinate vector in that basis.",
+    "meaning": "The result is the same vector written in the standard basis.",
+    "inputs": [
+      {
+        "key": "P",
+        "type": "matrix",
+        "label": "square basis matrix",
+        "square": true
+      },
+      {
+        "key": "c",
+        "type": "vector",
+        "label": "basis-coordinate vector",
+        "matches": "P.columns"
+      }
+    ],
+    "code": "if {{P}}.is_invertible():\n    show({{P}} * {{c}})\nelse:\n    print(\"The columns do not form a basis of the ambient space\")",
+    "conditions": "P needs independent basis columns spanning the ambient space."
+  },
+  {
+    "id": "eigenvalues",
+    "title": "Find eigenvalues",
+    "category": "eigenvalues",
+    "keywords": [
+      "eigenvalues",
+      "eigenvalue",
+      "eigen values",
+      "eig",
+      "eigen",
+      "spectrum",
+      "lambda"
+    ],
+    "description": "Find the roots of the characteristic polynomial.",
+    "meaning": "Each root is an eigenvalue. Repeated entries reflect algebraic multiplicity when Sage lists roots with multiplicity.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "show({{A}}.charpoly())\nshow({{A}}.eigenvalues())",
+    "conditions": "Requires a square matrix. Interpret roots over the field in the problem.",
+    "templateId": "eigenvalues"
+  },
+  {
+    "id": "eigenvectors",
+    "title": "Find eigenvectors",
+    "category": "eigenvalues",
+    "keywords": [
+      "eigenvectors",
+      "eigenvector",
+      "eigen vectors",
+      "eigvec",
+      "right eigenvectors"
+    ],
+    "description": "Solve Av = λv using the right eigenvector decomposition.",
+    "meaning": "Sage returns each eigenvalue, an eigenspace basis, and the eigenvalue’s algebraic multiplicity.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "show({{A}}.eigenvectors_right())",
+    "conditions": "Requires a square matrix.",
+    "templateId": "eigenvectors"
+  },
+  {
+    "id": "eigenspace-basis",
+    "title": "Find an eigenspace basis",
+    "category": "eigenvalues",
+    "keywords": [
+      "eigen basis",
+      "eigenbasis",
+      "eigenspace",
+      "eigenspace basis",
+      "eigenspaces",
+      "basis eigenvalue",
+      "lambda eigenspace"
+    ],
+    "description": "Subtract λI and solve the homogeneous system for the right kernel.",
+    "meaning": "These vectors span the eigenspace at the chosen eigenvalue. An empty basis means that scalar has no nonzero eigenvectors in the working field.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      },
+      {
+        "key": "lam",
+        "type": "scalar",
+        "label": "eigenvalue",
+        "accepts": [
+          "symbolic"
+        ],
+        "aliases": [
+          "lambda_",
+          "eigenvalue"
+        ]
+      }
+    ],
+    "code": "show(({{A}} - {{lam}} * identity_matrix({{A}}.base_ring(), {{A}}.nrows())).right_kernel().basis())",
+    "conditions": "Requires a square matrix and an eigenvalue in the working field.",
+    "templateId": "eigenspaces"
+  },
+  {
+    "id": "characteristic-polynomial",
+    "title": "Find the characteristic polynomial",
+    "category": "eigenvalues",
+    "keywords": [
+      "characteristic polynomial",
+      "charpoly",
+      "char poly",
+      "characteristic poly"
+    ],
+    "description": "Compute det(xI − A).",
+    "meaning": "The roots are eigenvalues, and the multiplicity of a root is its algebraic multiplicity.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "show({{A}}.charpoly())",
+    "conditions": "Requires a square matrix.",
+    "templateId": "charpoly"
+  },
+  {
+    "id": "characteristic-equation",
+    "title": "Solve the characteristic equation",
+    "category": "eigenvalues",
+    "keywords": [
+      "characteristic equation",
+      "characteristic roots",
+      "solve characteristic equation"
+    ],
+    "description": "Factor the characteristic polynomial and compute its roots over the algebraic numbers.",
+    "meaning": "Each output pair gives an eigenvalue and its root multiplicity. Use only roots in the field the problem specifies.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "show({{A}}.charpoly())\nshow({{A}}.charpoly().roots(QQbar))",
+    "conditions": "Use a square matrix with algebraic entries.",
+    "templateId": "characteristic-equation"
+  },
+  {
+    "id": "algebraic-multiplicity",
+    "title": "Find algebraic multiplicities",
+    "category": "eigenvalues",
+    "keywords": [
+      "multiplicity",
+      "algebraic multiplicity",
+      "algebraic multiplicities",
+      "root multiplicity",
+      "repeated eigenvalue"
+    ],
+    "description": "Find the characteristic roots with their multiplicities.",
+    "meaning": "The second entry in each pair counts repeated factors in the characteristic polynomial.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "show({{A}}.charpoly().roots(QQbar))",
+    "conditions": "Use a square matrix with algebraic entries.",
+    "templateId": "algebraic-multiplicity"
+  },
+  {
+    "id": "geometric-multiplicity",
+    "title": "Find geometric multiplicities",
+    "category": "eigenvalues",
+    "keywords": [
+      "multiplicity",
+      "geometric multiplicity",
+      "geometric multiplicities",
+      "eigenspace dimension"
+    ],
+    "description": "Count the vectors in each right eigenspace basis and compare with the root multiplicity.",
+    "meaning": "The eigenspace dimension is the geometric multiplicity. A smaller geometric than algebraic multiplicity prevents a full eigenbasis.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "for {{eigen_record}} in {{A}}.eigenvectors_right():\n    print(\"Eigenvalue:\", {{eigen_record}}[0], \"geometric:\", len({{eigen_record}}[1]), \"algebraic:\", {{eigen_record}}[2])",
+    "conditions": "Requires a square matrix.",
+    "locals": [
+      "eigen_record"
+    ],
+    "templateId": "geometric-multiplicity"
+  },
+  {
+    "id": "verify-eigenvector",
+    "title": "Verify an eigenvector",
+    "category": "eigenvalues",
+    "keywords": [
+      "verify eigenvector",
+      "check eigenvector",
+      "av lambda v",
+      "is eigenvector"
+    ],
+    "description": "Check that the vector is nonzero and satisfies Av = λv.",
+    "meaning": "True means this nonzero vector is an eigenvector for the chosen eigenvalue.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      },
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "eigenvector candidate",
+        "matches": "A.rows"
+      },
+      {
+        "key": "lam",
+        "type": "scalar",
+        "label": "eigenvalue",
+        "accepts": [
+          "symbolic"
+        ],
+        "aliases": [
+          "lambda_",
+          "eigenvalue"
+        ]
+      }
+    ],
+    "code": "show(not {{v}}.is_zero() and {{A}} * {{v}} == {{lam}} * {{v}})",
+    "conditions": "Requires a square matrix, a candidate vector and an eigenvalue."
+  },
+  {
+    "id": "diagonalization",
+    "title": "Check diagonalizability and find P and D",
+    "category": "eigenvalues",
+    "keywords": [
+      "diagonalization",
+      "diagonalizable",
+      "diagonalize",
+      "eigenmatrix",
+      "p d",
+      "complete eigenbasis",
+      "eigenbasis over field"
+    ],
+    "description": "Collect independent eigenvectors over the matrix’s field and check whether they form a complete basis.",
+    "meaning": "A full basis gives P with eigenvectors in its columns and D with matching eigenvalues. Without a full basis, the matrix is defective or its eigenvalues lie outside the field.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      }
+    ],
+    "code": "def {{diagonalize}}(square_matrix):\n    field = square_matrix.base_ring()\n    if not field.is_field():\n        field = field.fraction_field()\n    matrix_in_field = square_matrix.change_ring(field)\n    size = matrix_in_field.nrows()\n    eigenvectors = []\n    diagonal_values = []\n    for value in matrix_in_field.charpoly().roots(field, multiplicities=False):\n        basis = (matrix_in_field - value * identity_matrix(field, size)).right_kernel().basis()\n        eigenvectors.extend(basis)\n        diagonal_values.extend([value] * len(basis))\n    if len(eigenvectors) != size:\n        print(\"No complete eigenbasis over\", field)\n        return\n    P = matrix(field, eigenvectors).transpose()\n    D = diagonal_matrix(field, diagonal_values)\n    print(\"Eigenvector matrix P and diagonal matrix D:\")\n    show(P)\n    show(D)\n    print(\"AP = PD:\", matrix_in_field * P == P * D)\n{{diagonalize}}({{A}})",
+    "conditions": "Use an exact field such as QQ, AA or QQbar. Integer matrices use their fraction field.",
+    "locals": [
+      "diagonalize"
+    ],
+    "templateId": "diagonalization"
+  },
+  {
+    "id": "verify-diagonalization",
+    "title": "Verify a proposed P and D",
+    "category": "eigenvalues",
+    "keywords": [
+      "verify p d",
+      "check p d",
+      "verify diagonalization",
+      "p d",
+      "ap pd"
+    ],
+    "description": "Check that P is invertible, D is diagonal and AP = PD.",
+    "meaning": "If all checks pass, P is an eigenbasis and its columns match the eigenvalues in D.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      },
+      {
+        "key": "P",
+        "type": "matrix",
+        "label": "square eigenvector matrix",
+        "square": true,
+        "sizeOf": "A"
+      },
+      {
+        "key": "D",
+        "type": "matrix",
+        "label": "square diagonal matrix",
+        "square": true,
+        "sizeOf": "A"
+      }
+    ],
+    "code": "show({{P}}.is_invertible() and {{D}}.is_diagonal() and {{A}} * {{P}} == {{P}} * {{D}})",
+    "conditions": "A, P, and D must have the same square shape.",
+    "templateId": "verify-diagonalization"
+  },
+  {
+    "id": "matrix-power",
+    "title": "Compute a matrix power",
+    "category": "applications",
+    "keywords": [
+      "matrix power",
+      "matrix powers",
+      "power",
+      "iterations matrix",
+      "repeated multiplication"
+    ],
+    "description": "Apply the matrix repeatedly by taking an integer power.",
+    "meaning": "The zeroth power is the identity. The nth power represents n applications of the same transformation.",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      },
+      {
+        "key": "n",
+        "type": "scalar",
+        "label": "nonnegative integer exponent",
+        "aliases": [
+          "steps",
+          "exponent"
+        ]
+      }
+    ],
+    "code": "show({{A}}^{{n}})",
+    "conditions": "Use a square matrix and a nonnegative integer exponent.",
+    "templateId": "matrix-power"
+  },
+  {
+    "id": "transition-matrix",
+    "title": "Check row and column stochastic conventions",
+    "category": "applications",
+    "keywords": [
+      "transition matrix",
+      "markov",
+      "markov chain",
+      "stochastic matrix",
+      "row stochastic",
+      "column stochastic"
+    ],
+    "description": "Check nonnegative entries and whether the rows or columns sum to one.",
+    "meaning": "Row-stochastic matrices act on row probability vectors from the right. Column-stochastic matrices act on column vectors from the left. Both conventions can hold.",
+    "inputs": [
+      {
+        "key": "P",
+        "type": "matrix",
+        "label": "square transition matrix",
+        "square": true
+      }
+    ],
+    "code": "print(\"Row stochastic:\", all(x >= 0 for x in {{P}}.list()) and all(sum(row) == 1 for row in {{P}}.rows()))\nprint(\"Column stochastic:\", all(x >= 0 for x in {{P}}.list()) and all(sum(col) == 1 for col in {{P}}.columns()))",
+    "conditions": "Use exact probabilities for the sum checks.",
+    "templateId": "transition-matrix"
+  },
+  {
+    "id": "markov-iterations",
+    "title": "Advance a Markov initial state",
+    "category": "applications",
+    "keywords": [
+      "iterations",
+      "initial state",
+      "advance markov",
+      "markov iterations",
+      "markov initial state",
+      "state after steps"
+    ],
+    "description": "Raise the transition matrix to the desired power and multiply on the side dictated by the stochastic convention.",
+    "meaning": "The resulting coordinates are the state probabilities after that many steps. If both conventions apply, Sage shows both calculations.",
+    "inputs": [
+      {
+        "key": "P",
+        "type": "matrix",
+        "label": "square transition matrix",
+        "square": true
+      },
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "initial state vector",
+        "matches": "P.rows"
+      },
+      {
+        "key": "n",
+        "type": "scalar",
+        "label": "nonnegative integer exponent",
+        "aliases": [
+          "steps",
+          "exponent"
+        ]
+      }
+    ],
+    "code": "def {{advance}}(transition, initial, steps):\n    if any(x < 0 for x in transition.list()) or any(x < 0 for x in initial) or sum(initial) != 1:\n        print(\"Use nonnegative transition entries and a probability vector of sum 1\")\n        return\n    if steps not in ZZ or steps < 0:\n        print(\"The step count must be a nonnegative integer\")\n        return\n    ways = [(\"Column convention\", transition.columns(), transition),\n            (\"Row convention\", transition.rows(), transition.transpose())]\n    found = False\n    for label, slices, operator in ways:\n        if all(sum(part) == 1 for part in slices):\n            found = True\n            print(label)\n            show(operator^steps * initial)\n    if not found:\n        print(\"The matrix is not row- or column-stochastic\")\n{{advance}}({{P}}, {{v}}, {{n}})",
+    "conditions": "Use exact probabilities, a matching initial state, and a nonnegative integer step count.",
+    "locals": [
+      "advance"
+    ],
+    "templateId": "markov"
+  },
+  {
+    "id": "steady-state",
+    "title": "Find stationary distributions",
+    "category": "applications",
+    "keywords": [
+      "steady state",
+      "stationary distribution",
+      "equilibrium",
+      "long term",
+      "markov steady state",
+      "stationary eigenvalue"
+    ],
+    "description": "Use the eigenvalue-1 equations, then intersect with nonnegative vectors whose coordinates sum to one.",
+    "meaning": "All stationary distributions are convex combinations of the listed vertices. A single vertex means uniqueness; stationarity alone does not imply convergence.",
+    "inputs": [
+      {
+        "key": "P",
+        "type": "matrix",
+        "label": "square transition matrix",
+        "square": true
+      }
+    ],
+    "code": "def {{stationary}}(transition):\n    transition = transition.change_ring(QQ)\n    if not transition.nrows() or any(x < 0 for x in transition.list()):\n        print(\"Use a nonempty transition matrix with nonnegative probabilities\")\n        return\n    size = transition.nrows()\n    identity = identity_matrix(QQ, size)\n    conventions = [(\"Column convention\", transition.columns(), transition),\n                   (\"Row convention\", transition.rows(), transition.transpose())]\n    found = False\n    for label, parts, operator in conventions:\n        if all(sum(part) == 1 for part in parts):\n            found = True\n            equalities = [[-1] + [1] * size] + [[0] + list(row) for row in (operator - identity).rows()]\n            nonnegative = [[0] + list(row) for row in identity.rows()]\n            vertices = Polyhedron(eqns=equalities, ieqs=nonnegative, base_ring=QQ).vertices_list()\n            print(label, \"— unique stationary distribution:\", len(vertices) == 1)\n            show(vertices)\n    if not found:\n        print(\"The matrix is not row- or column-stochastic\")\n{{stationary}}({{P}})",
+    "conditions": "Use exact rational probabilities. The eigenvalue-1 idea applies to either convention.",
+    "locals": [
+      "stationary"
+    ],
+    "templateId": "steady-state"
+  },
+  {
+    "id": "normalize-probability",
+    "title": "Normalize probability weights",
+    "category": "applications",
+    "keywords": [
+      "normalize",
+      "normalise",
+      "normalization",
+      "probability weights",
+      "normalize state"
+    ],
+    "description": "Divide each nonnegative weight by their positive sum.",
+    "meaning": "The result has nonnegative coordinates summing to one and can be used as an initial state.",
+    "inputs": [
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "nonnegative vector of weights"
+      }
+    ],
+    "code": "if sum({{v}}) > 0 and all(x >= 0 for x in {{v}}):\n    show({{v}} / sum({{v}}))\nelse:\n    print(\"Use nonnegative weights with positive sum\")",
+    "conditions": "Weights must be real and nonnegative with positive total."
+  },
+  {
+    "id": "pagerank",
+    "title": "Compute PageRank",
+    "category": "applications",
+    "keywords": [
+      "pagerank",
+      "page rank",
+      "google matrix",
+      "link ranking"
+    ],
+    "description": "Add uniform teleportation and solve the stationary system in the column-stochastic convention.",
+    "meaning": "The coordinates sum to one and give the pages’ relative weights, with larger entries ranking higher.",
+    "inputs": [
+      {
+        "key": "P",
+        "type": "matrix",
+        "label": "square transition matrix",
+        "square": true
+      },
+      {
+        "key": "d",
+        "type": "scalar",
+        "label": "damping factor strictly between zero and one",
+        "aliases": [
+          "damping"
+        ]
+      }
+    ],
+    "code": "if {{P}}.nrows() and 0 < {{d}} < 1 and all(sum(col) == 1 for col in {{P}}.columns()) and all(x >= 0 for x in {{P}}.list()):\n    show((identity_matrix(QQ, {{P}}.nrows()) - {{d}} * {{P}}).solve_right(vector(QQ, [(1 - {{d}}) / {{P}}.nrows()] * {{P}}.nrows())))\nelse:\n    print(\"Use a column-stochastic matrix and a damping factor in (0, 1)\")",
+    "conditions": "Replace dangling columns with uniform probabilities first.",
+    "templateId": "pagerank"
+  },
+  {
+    "id": "addition",
+    "templateId": "addition",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "input matrix"
+      },
+      {
+        "key": "B",
+        "type": "matrix",
+        "label": "second matrix",
+        "sizeOf": "A"
+      }
+    ],
+    "conditions": "Use matrices with the same shape."
+  },
+  {
+    "id": "scalar-multiplication",
+    "templateId": "scalar-multiplication",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "input matrix"
+      },
+      {
+        "key": "c",
+        "type": "scalar",
+        "label": "scalar factor"
+      }
+    ],
+    "conditions": ""
+  },
+  {
+    "id": "subspace",
+    "templateId": "subspace",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "input matrix"
+      },
+      {
+        "key": "B",
+        "type": "matrix",
+        "label": "candidate generators",
+        "matches": "A.rows",
+        "matchAxis": "rows"
+      }
+    ],
+    "conditions": "Enter the generators as columns in the same ambient space."
+  },
+  {
+    "id": "diagonal-power",
+    "templateId": "diagonal-power",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "square matrix",
+        "square": true
+      },
+      {
+        "key": "n",
+        "type": "scalar",
+        "label": "nonnegative integer exponent",
+        "aliases": [
+          "steps",
+          "exponent"
+        ]
+      }
+    ],
+    "conditions": "The reused snippet starts over QQ. Choose another exact field if needed."
+  },
+  {
+    "id": "svd",
+    "templateId": "svd",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "input matrix"
+      }
+    ],
+    "conditions": "Use a real matrix. Sage computes the SVD numerically."
+  },
+  {
+    "id": "image-compression",
+    "templateId": "image-compression",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "input matrix"
+      },
+      {
+        "key": "r",
+        "type": "scalar",
+        "label": "number of singular values to keep",
+        "aliases": [
+          "target_rank"
+        ]
+      }
+    ],
+    "conditions": "Use grayscale intensities from 0 to 255."
+  },
+  {
+    "id": "least-squares",
+    "templateId": "least-squares",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "input matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "conditions": "Use a real design matrix and a vector with one entry per row."
+  },
+  {
+    "id": "projection",
+    "templateId": "projection",
+    "inputs": [
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "vector to project"
+      },
+      {
+        "key": "u",
+        "type": "vector",
+        "label": "nonzero projection direction",
+        "matches": "v.length"
+      }
+    ],
+    "conditions": "Use real vectors of the same length."
+  },
+  {
+    "id": "subspace-projection",
+    "templateId": "subspace-projection",
+    "inputs": [
+      {
+        "key": "A",
+        "type": "matrix",
+        "label": "input matrix"
+      },
+      {
+        "key": "b",
+        "type": "vector",
+        "label": "target vector",
+        "matches": "A.rows"
+      }
+    ],
+    "conditions": "Use a real matrix and a vector with one entry per row."
+  },
+  {
+    "id": "orthogonality",
+    "templateId": "orthogonality",
+    "inputs": [
+      {
+        "key": "v",
+        "type": "vector",
+        "label": "first real vector"
+      },
+      {
+        "key": "u",
+        "type": "vector",
+        "label": "second real vector",
+        "matches": "v.length"
+      }
+    ],
+    "conditions": "Use real vectors of the same length."
+  }
+]

@@ -1,0 +1,337 @@
+[
+  {
+    "id": "charpoly",
+    "name": "Find the characteristic polynomial",
+    "category": "eigenvalues",
+    "description": "Compute det(xI − A) for a square matrix using Sage’s monic convention.",
+    "keywords": [
+      "characteristic polynomial",
+      "charpoly"
+    ],
+    "synonyms": [
+      "char poly",
+      "characteristic poly"
+    ],
+    "code": "# Use the variable x in the monic characteristic polynomial.\nshow({{A}}.charpoly(\"x\"))",
+    "command": "{{A}}.charpoly()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      }
+    ],
+    "explanation": "Compute det(xI − A) for a square matrix using Sage’s monic convention.",
+    "interpretation": "The roots are the eigenvalues. The exponent of a root factor gives its algebraic multiplicity.",
+    "related": [
+      "characteristic-equation",
+      "eigenvalues"
+    ]
+  },
+  {
+    "id": "characteristic-equation",
+    "name": "Solve the characteristic equation",
+    "category": "eigenvalues",
+    "description": "Set the characteristic polynomial to zero and find its roots in the algebraic closure of QQ.",
+    "keywords": [
+      "characteristic equation",
+      "characteristic roots"
+    ],
+    "synonyms": [
+      "solve characteristic equation",
+      "det lambda i"
+    ],
+    "code": "# Find all algebraic roots, including complex roots.\ncharacteristic = {{A}}.change_ring(QQ).charpoly(\"x\")\nshow(characteristic)\nshow(characteristic.roots(QQbar))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      }
+    ],
+    "explanation": "Set the characteristic polynomial to zero and find its roots in the algebraic closure of QQ.",
+    "interpretation": "Each displayed pair contains a root and its multiplicity. Complex roots may be excluded when the problem is over R.",
+    "related": [
+      "charpoly",
+      "eigenvalues",
+      "algebraic-multiplicity"
+    ]
+  },
+  {
+    "id": "eigenvalues",
+    "name": "Find eigenvalues",
+    "category": "eigenvalues",
+    "description": "Find roots of the characteristic polynomial for the square matrix.",
+    "keywords": [
+      "eigenvalues",
+      "eigenvalue"
+    ],
+    "synonyms": [
+      "eig",
+      "eigen",
+      "eigen values",
+      "eigen value",
+      "spectrum"
+    ],
+    "code": "# Sage lists eigenvalues with algebraic multiplicity.\nshow({{A}}.eigenvalues())",
+    "command": "{{A}}.eigenvalues()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      }
+    ],
+    "explanation": "Find roots of the characteristic polynomial for the square matrix.",
+    "interpretation": "Repeated values in the list reflect algebraic multiplicity. Filter to the field specified by the problem.",
+    "related": [
+      "charpoly",
+      "eigenvectors"
+    ]
+  },
+  {
+    "id": "eigenvectors",
+    "name": "Find eigenvectors",
+    "category": "eigenvalues",
+    "description": "Compute right eigenvector bases satisfying Av = λv.",
+    "keywords": [
+      "eigenvectors",
+      "eigenvector"
+    ],
+    "synonyms": [
+      "eigen vectors",
+      "eigen vector",
+      "right eigenvectors",
+      "eigvec"
+    ],
+    "code": "# Right eigenvectors solve A*v = eigenvalue*v.\nshow({{A}}.charpoly())\nfor eigenvalue, basis_vectors, multiplicity in {{A}}.eigenvectors_right():\n    print(\"Eigenvalue:\", eigenvalue)\n    print(\"Eigenvector basis:\", basis_vectors)\n    print(\"Algebraic multiplicity:\", multiplicity)",
+    "command": "{{A}}.eigenvectors_right()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      }
+    ],
+    "explanation": "Compute right eigenvector bases satisfying Av = λv.",
+    "interpretation": "Each tuple contains an eigenvalue, a basis for its eigenspace, and its algebraic multiplicity.",
+    "related": [
+      "eigenvalues",
+      "eigenspaces",
+      "geometric-multiplicity"
+    ]
+  },
+  {
+    "id": "eigenspaces",
+    "name": "Find an eigenspace",
+    "category": "eigenvalues",
+    "description": "Find the right kernel of A − λI over the chosen field.",
+    "keywords": [
+      "eigenspace",
+      "eigenspaces"
+    ],
+    "synonyms": [
+      "basis for eigenspace",
+      "eigen space"
+    ],
+    "code": "# Subtract lambda from diagonal entries and solve the homogeneous system.\nshifted = {{A}} - {{lam}} * identity_matrix({{A}}.base_ring(), {{A}}.nrows())\nshow(shifted.right_kernel().basis())",
+    "command": "({{A}} - {{lam}} * identity_matrix({{A}}.base_ring(), {{A}}.nrows())).right_kernel().basis()",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      },
+      {
+        "name": "lam",
+        "type": "scalar",
+        "description": "Enter an eigenvalue in the matrix field.",
+        "example": "3"
+      }
+    ],
+    "explanation": "Find the right kernel of A − λI over the chosen field.",
+    "interpretation": "The basis spans the eigenspace. An empty basis means the entered scalar has no nonzero eigenvectors in that field.",
+    "related": [
+      "geometric-multiplicity",
+      "null-space"
+    ]
+  },
+  {
+    "id": "algebraic-multiplicity",
+    "name": "Find algebraic multiplicities",
+    "category": "eigenvalues",
+    "description": "Find each characteristic root with its multiplicity over QQbar.",
+    "keywords": [
+      "algebraic multiplicity",
+      "algebraic multiplicities"
+    ],
+    "synonyms": [
+      "root multiplicity",
+      "repeated eigenvalue"
+    ],
+    "code": "# Roots over the algebraic closure include multiplicities.\nshow({{A}}.change_ring(QQ).charpoly().roots(QQbar))",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      }
+    ],
+    "explanation": "Find each characteristic root with its multiplicity over QQbar.",
+    "interpretation": "The second entry of each pair is the exponent of its linear factor. It may be greater than the eigenspace dimension.",
+    "related": [
+      "charpoly",
+      "geometric-multiplicity"
+    ]
+  },
+  {
+    "id": "geometric-multiplicity",
+    "name": "Find geometric multiplicities",
+    "category": "eigenvalues",
+    "description": "Measure the dimension of the eigenspace using Sage’s right eigenvector basis.",
+    "keywords": [
+      "geometric multiplicity",
+      "geometric multiplicities"
+    ],
+    "synonyms": [
+      "eigenspace dimension",
+      "dimension of eigenspace"
+    ],
+    "code": "# Compare each eigenspace dimension with the root multiplicity.\nfor eigenvalue, basis_vectors, multiplicity in {{A}}.eigenvectors_right():\n    print(eigenvalue, \"geometric:\", len(basis_vectors), \"algebraic:\", multiplicity)",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      }
+    ],
+    "explanation": "Measure the dimension of the eigenspace using Sage’s right eigenvector basis.",
+    "interpretation": "Geometric multiplicity counts basis vectors and is at most algebraic multiplicity.",
+    "related": [
+      "eigenspaces",
+      "algebraic-multiplicity",
+      "diagonalization"
+    ]
+  },
+  {
+    "id": "diagonalization",
+    "name": "Diagonalize a matrix over a field",
+    "category": "eigenvalues",
+    "description": "Find eigenvalues in the chosen field and collect bases of their eigenspaces as columns of P. Put matching eigenvalues in D.",
+    "keywords": [
+      "diagonalization",
+      "diagonalizable"
+    ],
+    "synonyms": [
+      "diagonalize",
+      "diagonalisation",
+      "eigenbasis",
+      "spectral decomposition"
+    ],
+    "code": "# Select QQ, AA (real algebraic), or QQbar (complex algebraic).\nfield = QQ\neigen_matrix = {{A}}.change_ring(field)\nsize = eigen_matrix.nrows()\neigenvector_columns = []\ndiagonal_entries = []\n# Find roots in the chosen field and gather all independent eigenvectors.\nfor value in eigen_matrix.charpoly().roots(field, multiplicities=False):\n    basis_vectors = (eigen_matrix - value * identity_matrix(field, size)).right_kernel().basis()\n    eigenvector_columns.extend(basis_vectors)\n    diagonal_entries.extend([value] * len(basis_vectors))\nif len(eigenvector_columns) == size:\n    eigenvectors = matrix(field, eigenvector_columns).transpose()\n    diagonal = diagonal_matrix(field, diagonal_entries)\n    print(\"Eigenvector matrix P:\")\n    show(eigenvectors)\n    print(\"Diagonal matrix D:\")\n    show(diagonal)\n    print(\"Verification:\", eigen_matrix == eigenvectors * diagonal * eigenvectors.inverse())\nelse:\n    print(\"Matrix does not have an eigenbasis over the selected field.\")",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      }
+    ],
+    "explanation": "Find eigenvalues in the chosen field and collect bases of their eigenspaces as columns of P. Put matching eigenvalues in D.",
+    "interpretation": "A complete eigenbasis yields an invertible P with A = PDP⁻¹. A real matrix may diagonalize only after changing the field.",
+    "related": [
+      "verify-diagonalization",
+      "diagonal-power",
+      "geometric-multiplicity"
+    ]
+  },
+  {
+    "id": "verify-diagonalization",
+    "name": "Verify a proposed diagonalization",
+    "category": "eigenvalues",
+    "description": "Check that P is invertible, D is diagonal, and AP = PD.",
+    "keywords": [
+      "verify diagonalization",
+      "check pdp inverse"
+    ],
+    "synonyms": [
+      "verify similarity",
+      "check eigenbasis"
+    ],
+    "code": "# AP = PD is equivalent when P is invertible.\nprint(\"Verified:\", {{P}}.is_invertible() and {{D}}.is_diagonal() and {{A}} * {{P}} == {{P}} * {{D}})",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      },
+      {
+        "name": "P",
+        "type": "matrix",
+        "description": "Enter the proposed eigenvectors as columns.",
+        "example": "matrix(QQ, [[1, 1], [1, -1]])"
+      },
+      {
+        "name": "D",
+        "type": "matrix",
+        "description": "Enter the proposed diagonal matrix in eigenvector order.",
+        "example": "matrix(QQ, [[3, 0], [0, 1]])"
+      }
+    ],
+    "explanation": "Check that P is invertible, D is diagonal, and AP = PD.",
+    "interpretation": "True verifies A = PDP⁻¹. Column order in P must match diagonal order in D.",
+    "related": [
+      "diagonalization",
+      "diagonal-power"
+    ]
+  },
+  {
+    "id": "diagonal-power",
+    "name": "Use diagonalization to compute matrix powers",
+    "category": "eigenvalues",
+    "description": "For A = PDP⁻¹ compute P Dⁿ P⁻¹. Powers of D use only the diagonal entries.",
+    "keywords": [
+      "power using diagonalization",
+      "matrix powers using diagonalization"
+    ],
+    "synonyms": [
+      "diagonal power",
+      "fast matrix power"
+    ],
+    "code": "# Select QQ, AA (real algebraic), or QQbar (complex algebraic).\nfield = QQ\neigen_matrix = {{A}}.change_ring(field)\nsize = eigen_matrix.nrows()\neigenvector_columns = []\ndiagonal_entries = []\n# Find roots in the chosen field and gather all independent eigenvectors.\nfor value in eigen_matrix.charpoly().roots(field, multiplicities=False):\n    basis_vectors = (eigen_matrix - value * identity_matrix(field, size)).right_kernel().basis()\n    eigenvector_columns.extend(basis_vectors)\n    diagonal_entries.extend([value] * len(basis_vectors))\nif len(eigenvector_columns) == size:\n    eigenvectors = matrix(field, eigenvector_columns).transpose()\n    diagonal = diagonal_matrix(field, diagonal_entries)\n    power = eigenvectors * diagonal^{{n}} * eigenvectors.inverse()\n    show(power)\n    print(\"Verified:\", power == eigen_matrix^{{n}})\nelse:\n    print(\"Matrix does not have an eigenbasis over the selected field.\")",
+    "command": "",
+    "inputs": [
+      {
+        "name": "A",
+        "type": "matrix",
+        "description": "Enter a square matrix over the specified field.",
+        "example": "matrix(QQ, [[2, 1], [1, 2]])"
+      },
+      {
+        "name": "n",
+        "type": "scalar",
+        "description": "Enter an integer exponent. Negative powers require nonzero eigenvalues.",
+        "example": "5"
+      }
+    ],
+    "explanation": "For A = PDP⁻¹ compute P Dⁿ P⁻¹. Powers of D use only the diagonal entries.",
+    "interpretation": "The example prints the power and compares it with Sage’s direct matrix power.",
+    "related": [
+      "diagonalization",
+      "matrix-power"
+    ]
+  }
+]

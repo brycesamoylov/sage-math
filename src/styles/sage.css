@@ -1,0 +1,12 @@
+.sage-host { min-width: 0; }
+.sage-host .CodeMirror { min-height: 38px; box-sizing: border-box; }
+.sage-host .sagecell_editor { margin-bottom: 0; }
+.sage-host .sagecell_evalButton { margin-top: 8px; }
+.sage-host .sagecell_output_elements { overflow-x: auto; }
+.fallback-editor { display: flex; min-height: 38px; box-sizing: border-box; border: 1px solid #111; background: #fff; }
+.fallback-editor textarea { flex: 1; width: 0; min-height: 22px; padding: 4px; border: 0; resize: vertical; font: 13px/1.4 monospace; box-sizing: border-box; }
+.fallback-gutter { min-width: 36px; padding-top: 4px; border-right: 1px solid #ddd; background: #f7f7f7; color: #888; font: 13px monospace; text-align: center; }
+.fallback-evaluate { display: block; margin-top: 8px; padding: 6px 17px; height: 36px; border: 1px solid #ccc; border-radius: 4px; color: #555; background: linear-gradient(#eee 50%, #e8e8e8 50%, #f4f4f4); font: 18px Arial, sans-serif; }
+.worksheet-cell .sage-host .CodeMirror { font-size: 13px; line-height: 1.35; }
+.worksheet-cell .sage-host .CodeMirror-scroll { min-height: 36px; }
+.worksheet-cell .sage-host .sagecell_evalButton { font-size: 18px; padding: 6px 17px; min-height: 36px; }

@@ -1,0 +1,25 @@
+:root { color-scheme: light; }
+body { margin: 4px 10px 4px 4px; color: #111; background: #fff; font: 17px/1.3 'Times New Roman', serif; }
+.worksheet-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+h1 { font-size: 34px; line-height: 1.18; margin: 6px 0 12px; }
+.intro { margin: 11px 0 15px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #355c83; outline-offset: 2px; }
+.quiet { font: 13px Arial, sans-serif; color: #444; border: 1px solid #ccc; border-radius: 3px; background: #f8f8f8; padding: 4px 8px; white-space: nowrap; }
+.quiet:hover { background: #eee; }
+.tools { position: relative; }
+.tools-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 20; width: max-content; background: white; border: 1px solid #aaa; box-shadow: 0 2px 6px #0002; padding: 3px; }
+.tools-menu button { display: block; width: 100%; border: 0; background: white; text-align: left; padding: 7px 10px; font: 14px Arial, sans-serif; }
+.tools-menu button:hover, .tools-menu button:focus-visible { background: #f1f1f1; }
+.tools-menu hr { border: 0; border-top: 1px solid #ddd; margin: 3px; }
+[hidden] { display: none !important; }
+.worksheet-footer { color: #555; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 12px 0 6px; font-size: 14px; }
+#save-status { margin-left: auto; }
+.engine-status { margin: 0 0 8px; font-size: 14px; }
+.engine-status button { margin-left: 8px; }
+.cell-notice { margin: 3px 0 6px; font-size: 14px; }
+.study-guidance { border-left: 2px solid #aaa; padding: 3px 8px; margin: 4px 0 6px; font-size: 15px; }
+.study-guidance p { margin: 4px 0; }
+.study-guidance ul { margin: 5px 0; padding-left: 22px; }
+@media (max-width: 520px) { h1 { font-size: 30px; } .intro { font-size: 16px; } }
